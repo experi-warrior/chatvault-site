@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ChatVault Privacy Policy</title>
+  <meta name="description" content="ChatVault privacy policy: local-first Chrome extension with no server, no analytics, zero chat uploads, optional Notion sync and Creem license verification disclosure.">
+  <meta name="theme-color" content="#0f1117">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ChatVault">
+  <meta property="og:title" content="ChatVault Privacy Policy">
+  <meta property="og:description" content="Local-first privacy policy for ChatVault: no server, no analytics, zero chat uploads, optional Notion sync with your own token.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%236c7cff'/%3E%3Cpath d='M18 20h28a6 6 0 0 1 6 6v14a6 6 0 0 1-6 6H32l-9 7v-7h-5a6 6 0 0 1-6-6V26a6 6 0 0 1 6-6z' fill='%23ffffff'/%3E%3Ccircle cx='32' cy='33' r='7' fill='%236c7cff'/%3E%3Ccircle cx='32' cy='31' r='3' fill='%23ffffff'/%3E%3Crect x='30.5' y='33' width='3' height='5' rx='1.5' fill='%23ffffff'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #0f1117;
+      --surface: #171a23;
+      --surface-2: #1f2330;
+      --border: #2b3040;
+      --text: #eef1f7;
+      --muted: #9aa3b5;
+      --accent: #6c7cff;
+      --accent-hover: #7f8dff;
+      --badge-bg: #252a3a;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      color: var(--accent-hover);
+      text-decoration: underline;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 18px;
+    }
+
+    .brand:hover {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      display: block;
+    }
+
+    .back-link {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    main {
+      padding: 48px 0 64px;
+    }
+
+    .doc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 36px 40px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 34px;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+    }
+
+    .effective {
+      margin: 0 0 26px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .intro {
+      margin: 0 0 28px;
+      color: var(--text);
+    }
+
+    h2 {
+      margin: 32px 0 10px;
+      font-size: 20px;
+      line-height: 1.3;
+    }
+
+    p {
+      margin: 0 0 14px;
+      color: var(--muted);
+    }
+
+    strong {
+      color: var(--text);
+    }
+
+    ul {
+      margin: 0 0 14px;
+      padding-left: 22px;
+      color: var(--muted);
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    code {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 1px 6px;
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      word-break: break-word;
+    }
+
+    .contact-box {
+      margin-top: 32px;
+      padding: 18px 20px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .contact-box p {
+      margin: 0;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 0 32px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-links a {
+      color: var(--muted);
+    }
+
+    .footer-links a:hover {
+      color: var(--text);
+    }
+
+    @media (max-width: 640px) {
+      .wrap {
+        padding: 0 18px;
+      }
+
+      main {
+        padding: 28px 0 48px;
+      }
+
+      .doc {
+        padding: 24px 20px;
+      }
+
+      h1 {
+        font-size: 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="ChatVault home">
+        <svg class="brand-mark" viewBox="0 0 64 64" role="img" aria-hidden="true">
+          <defs>
+            <linearGradient id="cv-grad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#7f8dff"></stop>
+              <stop offset="1" stop-color="#4f5ef0"></stop>
+            </linearGradient>
+          </defs>
+          <rect width="64" height="64" rx="16" fill="url(#cv-grad)"></rect>
+          <path d="M18 20h28a6 6 0 0 1 6 6v14a6 6 0 0 1-6 6H32l-9 7v-7h-5a6 6 0 0 1-6-6V26a6 6 0 0 1 6-6z" fill="#ffffff"></path>
+          <circle cx="32" cy="33" r="7" fill="#4f5ef0"></circle>
+          <circle cx="32" cy="31" r="3" fill="#ffffff"></circle>
+          <rect x="30.5" y="33" width="3" height="5" rx="1.5" fill="#ffffff"></rect>
+        </svg>
+        ChatVault
+      </a>
+      <a class="back-link" href="index.html">Back to home</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <article class="doc">
+        <h1>ChatVault Privacy Policy</h1>
+        <p class="effective">Effective date: 2026-12-28</p>
+
+        <p class="intro">ChatVault is a local-first Chrome extension that exports ChatGPT, Claude and Gemini conversations to Markdown, local backups and optionally Notion.</p>
+
+        <h2>Local-first summary</h2>
+        <p>ChatVault has no ChatVault server. We do not collect, receive, sell or share your conversation content. All parsing and export happens inside your browser.</p>
+
+        <h2>What is stored locally</h2>
+        <p>ChatVault stores the following in <code>chrome.storage.local</code> on your device:</p>
+        <ul>
+          <li>Conversations you save to the local vault (titles, URLs, message text, timestamps and content hashes).</li>
+          <li>Settings such as dev test mode, auto-backup toggle and free plan limits.</li>
+          <li>Daily usage counters (date and number of exports) for the free plan.</li>
+          <li>License state (license key, validity, plan, provider and check time) if you activate a key.</li>
+          <li>Optional Notion configuration: your Notion integration token and database ID, only if you enter them.</li>
+        </ul>
+        <p>Files you export (Markdown and JSON) are saved to your Downloads folder using Chrome's downloads API.</p>
+
+        <h2>No servers, analytics or cookies</h2>
+        <ul>
+          <li>ChatVault does not run a backend server.</li>
+          <li>ChatVault does not include analytics, telemetry, crash reporting or advertising SDKs.</li>
+          <li>ChatVault does not use cookies.</li>
+          <li>ChatVault does not load remote scripts or remote code.</li>
+          <li>ChatVault does not send your conversation content anywhere except as described below.</li>
+        </ul>
+
+        <h2>Optional Notion transfer</h2>
+        <p>If you add your own Notion integration token and database ID and click a Notion sync button, ChatVault calls the Notion API at <code>https://api.notion.com/v1/...</code> to create or update a page in your own Notion workspace. This request is made only on your explicit action, uses your own token, and goes directly from your browser to Notion. ChatVault does not proxy or store that data on any ChatVault server. The token stays in <code>chrome.storage.local</code> on your device.</p>
+
+        <h2>License verification disclosure</h2>
+        <p>When Creem is enabled, clicking Activate sends only the license key you enter to the Creem license API at <code>https://api.creem.io/v1/licenses/validate</code> to validate your purchase. No chat content, conversation titles or export files are ever sent for license verification. In v0.1.0, license verification is a local stub and no payment provider is contacted (<code>CREEM_ENABLED: false</code>). If Creem is enabled in a future version, this policy will be updated to reflect the live provider settings.</p>
+
+        <h2>Data deletion</h2>
+        <ul>
+          <li>Delete individual saved conversations from the extension vault, or use Clear Vault in the extension to remove all saved conversations.</li>
+          <li>Remove the extension from Chrome to delete all locally stored data, including settings, usage counters, license state and optional Notion configuration.</li>
+          <li>Exported files in your Downloads folder are ordinary files on your computer; delete them as you would any other file.</li>
+          <li>To delete a synced Notion page, remove it in your own Notion workspace.</li>
+        </ul>
+
+        <h2>Changes to this policy</h2>
+        <p>We may update this policy as the extension changes, for example when payments launch. The effective date at the top will change, and material changes will be noted in the Chrome Web Store listing or extension release notes.</p>
+
+        <h2>Contact</h2>
+        <div class="contact-box">
+          <p>Questions about this policy: <a href="mailto:experiwarrior@gmail.com">experiwarrior@gmail.com</a></p>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>ChatVault - Local-first AI chat backup for Chrome</span>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="mailto:experiwarrior@gmail.com">experiwarrior@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

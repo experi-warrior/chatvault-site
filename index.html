@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ChatVault: ChatGPT, Claude &amp; Gemini Backup to Markdown, Obsidian, Notion</title>
+  <meta name="description" content="Local-first backup for ChatGPT, Claude and Gemini chats. Export conversations to Markdown for Obsidian, save JSON backups, and optionally sync to your own Notion database. Zero chat uploads.">
+  <meta name="theme-color" content="#0f1117">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ChatVault">
+  <meta property="og:title" content="ChatVault: ChatGPT, Claude &amp; Gemini Backup">
+  <meta property="og:description" content="Export ChatGPT, Claude and Gemini conversations to clean Markdown for Obsidian, local JSON backups and optional Notion sync. 100% local-first, zero chat uploads.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="ChatVault: ChatGPT, Claude &amp; Gemini Backup">
+  <meta name="twitter:description" content="Local-first Markdown, Obsidian and Notion backup for ChatGPT, Claude and Gemini conversations.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%236c7cff'/%3E%3Cpath d='M18 20h28a6 6 0 0 1 6 6v14a6 6 0 0 1-6 6H32l-9 7v-7h-5a6 6 0 0 1-6-6V26a6 6 0 0 1 6-6z' fill='%23ffffff'/%3E%3Ccircle cx='32' cy='33' r='7' fill='%236c7cff'/%3E%3Ccircle cx='32' cy='31' r='3' fill='%23ffffff'/%3E%3Crect x='30.5' y='33' width='3' height='5' rx='1.5' fill='%23ffffff'/%3E%3C/svg%3E">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "ChatVault",
+    "alternateName": "ChatVault: ChatGPT, Claude & Gemini Backup",
+    "applicationCategory": "BrowserApplication",
+    "operatingSystem": "Chrome 116+",
+    "description": "Local-first Chrome extension that exports ChatGPT, Claude and Gemini conversations to Markdown for Obsidian, local JSON backups and optional Notion sync.",
+    "url": "https://github.com/",
+    "downloadUrl": "https://chromewebstore.google.com/",
+    "featureList": [
+      "Export ChatGPT, Claude and Gemini conversations to Markdown",
+      "Save chats to a local vault and JSON backups",
+      "Optional Notion sync with your own integration token",
+      "100% local-first, zero chat uploads"
+    ],
+    "offers": [
+      {
+        "@type": "Offer",
+        "name": "Free",
+        "price": "0",
+        "priceCurrency": "USD",
+        "description": "Basic export with 10 exports per day and 10 saved conversations."
+      },
+      {
+        "@type": "Offer",
+        "name": "Pro Monthly",
+        "price": "4.99",
+        "priceCurrency": "USD",
+        "description": "Unlimited exports, unlimited local vault and daily auto-backup."
+      },
+      {
+        "@type": "Offer",
+        "name": "Pro Yearly",
+        "price": "39.00",
+        "priceCurrency": "USD",
+        "description": "Unlimited exports, unlimited local vault and daily auto-backup billed yearly."
+      },
+      {
+        "@type": "Offer",
+        "name": "Pro Lifetime",
+        "price": "59.00",
+        "priceCurrency": "USD",
+        "description": "One-time payment for unlimited exports, unlimited local vault and daily auto-backup."
+      }
+    ],
+    "publisher": {
+      "@type": "Organization",
+      "name": "ChatVault",
+      "email": "experiwarrior@gmail.com"
+    }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --surface: #171a23;
+      --surface-2: #1f2330;
+      --border: #2b3040;
+      --text: #eef1f7;
+      --muted: #9aa3b5;
+      --accent: #6c7cff;
+      --accent-hover: #7f8dff;
+      --accent-text: #ffffff;
+      --success: #3ddc97;
+      --warning: #ffb454;
+      --badge-bg: #252a3a;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    a {
+      color: var(--accent);
+    }
+
+    a:hover {
+      color: var(--accent-hover);
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .topbar {
+      border-bottom: 1px solid var(--border);
+      background: rgba(15, 17, 23, 0.92);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 18px;
+    }
+
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: block;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 14px;
+    }
+
+    .nav a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .nav a:hover {
+      color: var(--text);
+    }
+
+    .hero {
+      padding: 72px 0 56px;
+      background:
+        radial-gradient(900px 420px at 80% -10%, rgba(108, 124, 255, 0.24), transparent 70%),
+        radial-gradient(700px 320px at 0% 20%, rgba(61, 220, 151, 0.08), transparent 70%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 40px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(108, 124, 255, 0.16);
+      border: 1px solid rgba(108, 124, 255, 0.35);
+      color: #b9c1ff;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      margin: 0 0 18px;
+      font-size: 44px;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+    }
+
+    .lead {
+      margin: 0 0 26px;
+      color: var(--muted);
+      font-size: 18px;
+      max-width: 620px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 12px 18px;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      line-height: 1.2;
+    }
+
+    .btn:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: var(--accent-text);
+    }
+
+    .hero-note {
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .preview-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    .preview-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
+    }
+
+    .platform-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--badge-bg);
+      color: var(--text);
+    }
+
+    .pill.chatgpt {
+      background: rgba(16, 163, 127, 0.18);
+      color: #4fd1a9;
+    }
+
+    .pill.claude {
+      background: rgba(217, 119, 87, 0.2);
+      color: #e59a7e;
+    }
+
+    .pill.gemini {
+      background: rgba(66, 133, 244, 0.2);
+      color: #8fb8ff;
+    }
+
+    .preview-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+    }
+
+    .preview-row:last-child {
+      border-bottom: none;
+    }
+
+    .preview-row span:first-child {
+      color: var(--muted);
+    }
+
+    .preview-row code {
+      color: var(--success);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+    }
+
+    section {
+      padding: 64px 0;
+    }
+
+    section + section {
+      border-top: 1px solid var(--border);
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 30px;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+    }
+
+    .section-lead {
+      margin: 0 0 32px;
+      color: var(--muted);
+      max-width: 680px;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .feature {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+    }
+
+    .feature-index {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: rgba(108, 124, 255, 0.16);
+      color: #b9c1ff;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .feature h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+    }
+
+    .feature p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .trust {
+      background: linear-gradient(135deg, rgba(108, 124, 255, 0.12), rgba(23, 26, 35, 0.6));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+    }
+
+    .trust h2 {
+      margin-bottom: 10px;
+    }
+
+    .trust p {
+      color: var(--muted);
+      margin: 0 0 20px;
+      max-width: 760px;
+    }
+
+    .trust-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 24px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      font-size: 15px;
+    }
+
+    .trust-list li {
+      padding-left: 24px;
+      position: relative;
+      color: var(--text);
+    }
+
+    .trust-list li::before {
+      content: "OK";
+      position: absolute;
+      left: 0;
+      top: 2px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--success);
+      letter-spacing: 0.04em;
+    }
+
+    .pricing {
+      display: grid;
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .price-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .price-card.pro {
+      border-color: rgba(108, 124, 255, 0.55);
+      background: linear-gradient(180deg, rgba(108, 124, 255, 0.1), var(--surface) 40%);
+    }
+
+    .price-card h3 {
+      margin: 0 0 6px;
+      font-size: 20px;
+    }
+
+    .price {
+      font-size: 34px;
+      font-weight: 700;
+      line-height: 1.15;
+      margin: 8px 0 4px;
+    }
+
+    .price small {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .price-desc {
+      color: var(--muted);
+      font-size: 14px;
+      margin: 0 0 18px;
+    }
+
+    .price-list {
+      list-style: none;
+      margin: 0 0 22px;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    .price-list li {
+      padding-left: 20px;
+      position: relative;
+    }
+
+    .price-list li::before {
+      content: "+";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .price-card .btn {
+      margin-top: auto;
+      width: 100%;
+    }
+
+    .price-card.free .btn {
+      margin-top: 0;
+    }
+
+    .pro-plans {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .plan {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .plan-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+    }
+
+    .plan .price {
+      font-size: 26px;
+      margin: 0 0 4px;
+    }
+
+    .plan .price small {
+      font-size: 12px;
+    }
+
+    .plan .btn {
+      margin-top: 16px;
+      padding: 10px 12px;
+      font-size: 14px;
+    }
+
+    .pricing-note {
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .faq {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .faq-item h3 {
+      margin: 0 0 8px;
+      font-size: 16px;
+    }
+
+    .faq-item p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .contact-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+    }
+
+    .contact-box p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .contact-box h2 {
+      margin: 0;
+      font-size: 22px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 26px 0 34px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-links a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: var(--text);
+    }
+
+    .disclaimer {
+      margin-top: 14px;
+      font-size: 12px;
+      color: #7b8498;
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid,
+      .pricing {
+        grid-template-columns: 1fr;
+      }
+
+      .features {
+        grid-template-columns: 1fr;
+      }
+
+      .pro-plans {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        font-size: 34px;
+      }
+
+      .hero {
+        padding: 48px 0 40px;
+      }
+
+      section {
+        padding: 48px 0;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .wrap {
+        padding: 0 18px;
+      }
+
+      .nav a.nav-hide {
+        display: none;
+      }
+
+      .trust {
+        padding: 22px;
+      }
+
+      .trust-list,
+      .faq {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        font-size: 30px;
+      }
+
+      h2 {
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html" aria-label="ChatVault home">
+        <svg class="brand-mark" viewBox="0 0 64 64" role="img" aria-hidden="true">
+          <defs>
+            <linearGradient id="cv-grad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#7f8dff"></stop>
+              <stop offset="1" stop-color="#4f5ef0"></stop>
+            </linearGradient>
+          </defs>
+          <rect width="64" height="64" rx="16" fill="url(#cv-grad)"></rect>
+          <path d="M18 20h28a6 6 0 0 1 6 6v14a6 6 0 0 1-6 6H32l-9 7v-7h-5a6 6 0 0 1-6-6V26a6 6 0 0 1 6-6z" fill="#ffffff"></path>
+          <circle cx="32" cy="33" r="7" fill="#4f5ef0"></circle>
+          <circle cx="32" cy="31" r="3" fill="#ffffff"></circle>
+          <rect x="30.5" y="33" width="3" height="5" rx="1.5" fill="#ffffff"></rect>
+        </svg>
+        ChatVault
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq" class="nav-hide">FAQ</a>
+        <a href="privacy.html">Privacy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="top">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="eyebrow">Local-first Chrome extension</span>
+          <h1>Back up ChatGPT, Claude &amp; Gemini chats to Markdown and Obsidian</h1>
+          <p class="lead">ChatVault saves the conversation you are reading as clean Markdown for Obsidian, a searchable local vault, JSON backups and optional Notion pages. Everything is parsed inside your browser.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#pricing">See pricing</a>
+            <a class="btn" href="#privacy">100% local-first</a>
+          </div>
+          <p class="hero-note">Zero chat uploads. No analytics. No ChatVault server.</p>
+        </div>
+
+        <aside class="preview-card" aria-label="Product preview">
+          <div class="preview-head"><span class="dot"></span>ChatVault popup preview</div>
+          <div class="platform-pills">
+            <span class="pill chatgpt">ChatGPT</span>
+            <span class="pill claude">Claude</span>
+            <span class="pill gemini">Gemini</span>
+          </div>
+          <div class="preview-row"><span>Source</span><span>ChatGPT conversation</span></div>
+          <div class="preview-row"><span>Export format</span><code>Markdown (.md)</code></div>
+          <div class="preview-row"><span>Storage</span><span>Local vault in Chrome</span></div>
+          <div class="preview-row"><span>Optional sync</span><span>Your own Notion database</span></div>
+          <div class="preview-row"><span>Chat uploads</span><code>0</code></div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="wrap">
+        <h2>One backup flow for your AI conversations</h2>
+        <p class="section-lead">Three platforms, one consistent Markdown format. Code fences, tables, quotes, lists and links are preserved.</p>
+        <div class="features">
+          <article class="feature">
+            <span class="feature-index">1</span>
+            <h3>ChatGPT, Claude &amp; Gemini to Markdown</h3>
+            <p>Open a conversation on chatgpt.com, claude.ai or gemini.google.com and export it to Obsidian-ready Markdown in one click. Copy Markdown or download a .md file.</p>
+          </article>
+          <article class="feature">
+            <span class="feature-index">2</span>
+            <h3>Local vault, JSON backups &amp; Obsidian</h3>
+            <p>Save conversations to a local vault inside the extension. Re-saving an unchanged chat is skipped, edited chats update in place, and full JSON or Markdown bundles export everything.</p>
+          </article>
+          <article class="feature">
+            <span class="feature-index">3</span>
+            <h3>Optional Notion sync, on your terms</h3>
+            <p>Add your own Notion integration token and database ID, then send a conversation to your own workspace only when you click sync. The token stays in local extension storage.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="privacy">
+      <div class="wrap">
+        <div class="trust">
+          <h2>100% Local-First / Zero Chat Uploads</h2>
+          <p>ChatVault has no server and does not collect, receive, sell or share your conversation content. All parsing and export happens inside your browser, and files go straight to your Downloads folder.</p>
+          <ul class="trust-list">
+            <li>No ChatVault backend, no analytics and no telemetry</li>
+            <li>No cookies, no advertising SDKs and no remote code</li>
+            <li>Only outbound request: optional Notion API call when you click sync</li>
+            <li>License verification sends only your license key, never chat content</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="wrap">
+        <h2>Simple pricing</h2>
+        <p class="section-lead">Start free, then upgrade to Pro for unlimited exports, unlimited local vault space and daily auto-backup of open conversation tabs.</p>
+        <div class="pricing">
+          <article class="price-card free">
+            <h3>Free</h3>
+            <div class="price">$0</div>
+            <p class="price-desc">Basic export for everyday backups</p>
+            <ul class="price-list">
+              <li>Export ChatGPT, Claude and Gemini chats to Markdown</li>
+              <li>Copy Markdown to clipboard</li>
+              <li>Save to local vault and export JSON or Markdown bundles</li>
+              <li>10 exports per day and 10 saved conversations</li>
+              <li>Optional Notion sync with your own token</li>
+            </ul>
+            <a class="btn" href="#top">Use ChatVault Free</a>
+          </article>
+
+          <article class="price-card pro">
+            <h3>Pro</h3>
+            <div class="price">$4.99 <small>/ month</small></div>
+            <p class="price-desc">Unlimited exports and backups, or save with yearly and lifetime plans</p>
+            <ul class="price-list">
+              <li>Unlimited exports and unlimited saved conversations</li>
+              <li>Daily auto-backup of open conversation tabs</li>
+              <li>All future Pro features</li>
+            </ul>
+            <div class="pro-plans">
+              <div class="plan">
+                <span class="plan-name">Monthly</span>
+                <div class="price">$4.99 <small>/ month</small></div>
+                <a class="btn btn-primary" href="https://www.creem.io/product/prod_6fp8NOfHZjjB8tBUZhPBda" data-checkout-url="https://www.creem.io/product/prod_6fp8NOfHZjjB8tBUZhPBda" target="_blank" rel="noopener">Get Pro Monthly</a>
+              </div>
+              <div class="plan">
+                <span class="plan-name">Yearly</span>
+                <div class="price">$39 <small>/ year</small></div>
+                <a class="btn btn-primary" href="https://www.creem.io/product/prod_4eTX45V91BNGP8kNvIgTCt" data-checkout-url="https://www.creem.io/product/prod_4eTX45V91BNGP8kNvIgTCt" target="_blank" rel="noopener">Get Pro Yearly</a>
+              </div>
+              <div class="plan">
+                <span class="plan-name">Lifetime</span>
+                <div class="price">$59 <small>one time</small></div>
+                <a class="btn btn-primary" href="https://www.creem.io/product/prod_2hiP8rvHIptctTAW27l4Mf" data-checkout-url="https://www.creem.io/product/prod_2hiP8rvHIptctTAW27l4Mf" target="_blank" rel="noopener">Get Pro Lifetime</a>
+              </div>
+            </div>
+          </article>
+        </div>
+        <p class="pricing-note">Payments are handled by Creem as merchant of record. Live checkout links are connected for all three Pro plans and will activate once Creem KYC verification is complete. The extension remains free to use in v0.1.0.</p>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="wrap">
+        <h2>Frequently asked questions</h2>
+        <p class="section-lead">Short answers about privacy, pricing and supported sites.</p>
+        <div class="faq">
+          <article class="faq-item">
+            <h3>Is ChatVault free?</h3>
+            <p>Yes. The Free plan includes basic Markdown export, local vault storage and bundles, with 10 exports per day and 10 saved conversations. Pro is $4.99/month, $39/year or $59 lifetime for unlimited exports, unlimited saved conversations and daily auto-backup.</p>
+          </article>
+          <article class="faq-item">
+            <h3>Which sites does ChatVault support?</h3>
+            <p>ChatVault exports conversations from chatgpt.com, claude.ai and gemini.google.com. It uses only activeTab and the three host permissions for those sites, with optional api.notion.com access requested only when you click Notion sync.</p>
+          </article>
+          <article class="faq-item">
+            <h3>Does ChatVault upload my chats to a server?</h3>
+            <p>No. ChatVault is 100% local-first with zero chat uploads. There is no ChatVault server, no analytics and no telemetry. Conversation parsing and file export happen inside your browser, and the only optional outbound call is to Notion with your own token when you trigger sync.</p>
+          </article>
+          <article class="faq-item">
+            <h3>How does Notion sync and payment work?</h3>
+            <p>To sync to Notion, add your own Notion integration token and database ID, then click sync to create or update a page in your own workspace. If you buy Pro, checkout is handled by Creem and license activation sends only your license key to the Creem license API, never your chat content.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <div class="contact-box">
+          <div>
+            <h2>Questions or feedback?</h2>
+            <p>Email support and read the full privacy policy before installing.</p>
+          </div>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="mailto:experiwarrior@gmail.com">experiwarrior@gmail.com</a>
+            <a class="btn" href="privacy.html">Privacy Policy</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-inner">
+        <span>ChatVault - Local-first AI chat backup for Chrome</span>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="mailto:experiwarrior@gmail.com">experiwarrior@gmail.com</a>
+        </div>
+      </div>
+      <p class="disclaimer">ChatVault is an independent tool and is not affiliated with OpenAI, Anthropic, Google or Notion. ChatGPT, Claude, Gemini, Obsidian and Notion are trademarks of their respective owners.</p>
+    </div>
+  </footer>
+</body>
+</html>

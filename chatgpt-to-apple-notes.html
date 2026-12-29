@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Export ChatGPT, Claude and Gemini Chats to Apple Notes | ChatVault</title>
+  <meta name="description" content="Export ChatGPT, Claude or Gemini conversations locally with ChatVault, then import Markdown or copy readable text into Apple Notes on Mac, iPhone or iPad.">
+  <meta name="theme-color" content="#0f1117">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://chatvault.experilab.top/chatgpt-to-apple-notes.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="ChatVault">
+  <meta property="og:url" content="https://chatvault.experilab.top/chatgpt-to-apple-notes.html">
+  <meta property="og:title" content="How to Export ChatGPT, Claude and Gemini Chats to Apple Notes">
+  <meta property="og:description" content="Export a ChatGPT, Claude or Gemini conversation as Markdown with ChatVault, then import the file into Apple Notes or copy readable text into a note.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="ChatGPT, Claude and Gemini to Apple Notes with ChatVault">
+  <meta name="twitter:description" content="A practical local export and import workflow for Apple Notes on Mac, iPhone and iPad.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%236c7cff'/%3E%3Cpath d='M18 20h28a6 6 0 0 1 6 6v14a6 6 0 0 1-6 6H32l-9 7v-7h-5a6 6 0 0 1-6-6V26a6 6 0 0 1 6-6z' fill='%23ffffff'/%3E%3Ccircle cx='32' cy='33' r='7' fill='%236c7cff'/%3E%3Ccircle cx='32' cy='31' r='3' fill='%23ffffff'/%3E%3Crect x='30.5' y='33' width='3' height='5' rx='1.5' fill='%23ffffff'/%3E%3C/svg%3E">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "How to Export ChatGPT, Claude and Gemini Chats to Apple Notes",
+    "description": "Export a ChatGPT, Claude or Gemini conversation as Markdown with ChatVault, then import the file into Apple Notes or copy readable text into a note.",
+    "url": "https://chatvault.experilab.top/chatgpt-to-apple-notes.html",
+    "mainEntityOfPage": "https://chatvault.experilab.top/chatgpt-to-apple-notes.html",
+    "author": { "@type": "Organization", "name": "ChatVault" },
+    "publisher": { "@type": "Organization", "name": "ChatVault", "email": "experiwarrior@gmail.com" }
+  }
+  </script>
+  <style>
+    :root { --bg: #0f1117; --surface: #171a23; --surface-2: #1f2330; --border: #2b3040; --text: #eef1f7; --muted: #9aa3b5; --accent: #6c7cff; --accent-hover: #7f8dff; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 16px; line-height: 1.65; }
+    a { color: var(--accent); }
+    a:hover { color: var(--accent-hover); }
+    .wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+    .topbar { border-bottom: 1px solid var(--border); background: rgba(15, 17, 23, .92); position: sticky; top: 0; z-index: 10; }
+    .topbar-inner, .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .topbar-inner { padding: 14px 0; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 700; font-size: 18px; }
+    .brand-mark { width: 32px; height: 32px; display: block; }
+    .nav, .footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; font-size: 14px; }
+    .nav a, .footer-links a { color: var(--muted); text-decoration: none; }
+    .nav a[aria-current="page"], .nav a:hover, .footer-links a:hover { color: var(--text); }
+    .hero { padding: 64px 0 44px; background: radial-gradient(900px 420px at 80% -10%, rgba(108,124,255,.24), transparent 70%), radial-gradient(700px 320px at 0% 20%, rgba(61,220,151,.08), transparent 70%); border-bottom: 1px solid var(--border); }
+    .eyebrow { display: inline-block; padding: 4px 10px; border-radius: 999px; background: rgba(108,124,255,.16); border: 1px solid rgba(108,124,255,.35); color: #b9c1ff; font-size: 13px; font-weight: 600; margin-bottom: 18px; }
+    h1 { margin: 0 0 18px; font-size: 40px; line-height: 1.14; letter-spacing: -.02em; max-width: 880px; }
+    .lead { margin: 0 0 24px; color: var(--muted); font-size: 18px; max-width: 760px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); border-radius: 10px; padding: 12px 18px; font-size: 15px; font-weight: 600; text-decoration: none; line-height: 1.2; }
+    .btn:hover { border-color: var(--accent); color: var(--text); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    section { padding: 52px 0; }
+    section + section { border-top: 1px solid var(--border); }
+    h2 { margin: 0 0 12px; font-size: 28px; line-height: 1.22; }
+    h3 { margin: 0 0 8px; font-size: 18px; }
+    .section-lead { margin: 0 0 28px; color: var(--muted); max-width: 760px; }
+    .section-lead-spaced { margin-top: 24px; }
+    .card-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .card, .steps { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 22px; }
+    .card p { margin: 0 0 12px; color: var(--muted); font-size: 15px; }
+    .card p:last-child { margin-bottom: 0; }
+    .steps ol { margin: 0; padding-left: 22px; color: var(--muted); font-size: 15px; }
+    .steps li { margin-bottom: 12px; }
+    .steps li:last-child { margin-bottom: 0; }
+    .steps strong { color: var(--text); }
+    footer { border-top: 1px solid var(--border); padding: 26px 0 34px; color: var(--muted); font-size: 13px; }
+    .disclaimer { margin-top: 14px; font-size: 12px; color: #7b8498; }
+    @media (max-width: 860px) { .card-grid { grid-template-columns: 1fr; } h1 { font-size: 32px; } .hero { padding: 48px 0 36px; } section { padding: 42px 0; } }
+    @media (max-width: 640px) { .wrap { padding: 0 18px; } .nav a.nav-hide { display: none; } h1 { font-size: 28px; } h2 { font-size: 24px; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html" aria-label="ChatVault home">
+        <svg class="brand-mark" viewBox="0 0 64 64" role="img" aria-hidden="true"><defs><linearGradient id="cv-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7f8dff"></stop><stop offset="1" stop-color="#4f5ef0"></stop></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#cv-grad)"></rect><path d="M18 20h28a6 6 0 0 1 6 6v14a6 6 0 0 1-6 6H32l-9 7v-7h-5a6 6 0 0 1-6-6V26a6 6 0 0 1 6-6z" fill="#fff"></path><circle cx="32" cy="33" r="7" fill="#4f5ef0"></circle><circle cx="32" cy="31" r="3" fill="#fff"></circle><rect x="30.5" y="33" width="3" height="5" rx="1.5" fill="#fff"></rect></svg>
+        ChatVault
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="guide.html">Guide</a>
+        <a class="nav-hide" href="chatgpt-to-markdown.html">Markdown</a>
+        <a class="nav-hide" href="chatgpt-to-apple-notes.html" aria-current="page">Apple Notes</a>
+        <a href="index.html#pricing">Pricing</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <span class="eyebrow">AI chat export guide</span>
+        <h1>How to Export ChatGPT, Claude and Gemini Chats to Apple Notes</h1>
+        <p class="lead">Save a ChatGPT, Claude or Gemini conversation as a clean Markdown file with ChatVault, then import it into Apple Notes on Mac, iPhone or iPad. On supported Apple software, Notes converts Markdown formatting into a rich text note. The export is created locally; Apple Notes sync and storage follow your Apple account settings.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#steps">See the steps</a>
+          <a class="btn" href="chatgpt-to-markdown.html">ChatGPT to Markdown guide</a>
+        </div>
+      </div>
+    </section>
+    <section id="steps">
+      <div class="wrap">
+        <h2>Move an AI conversation into Apple Notes</h2>
+        <p class="section-lead">ChatVault exports the open conversation as Markdown. Apple Notes imports Markdown as formatted content on macOS 26, iOS 26 and iPadOS 26 or later. Notes for Mac can also import HTML and plain text files; ChatVault does not create HTML files.</p>
+        <div class="steps">
+          <ol>
+            <li><strong>Open the complete conversation.</strong> In Chrome, open the ChatGPT, Claude or Gemini conversation and load the messages you want to keep.</li>
+            <li><strong>Export with ChatVault.</strong> Open the extension and choose <strong>Export to Obsidian (.md)</strong>. The Markdown file downloads to your device.</li>
+            <li><strong>Import on Mac.</strong> In Notes, choose <strong>File &gt; Import Markdown</strong>, select the downloaded .md file and confirm the import. Apple Notes places imports in an Imported Notes folder when using iCloud. For HTML or plain text files, choose <strong>File &gt; Import to Notes</strong>.</li>
+            <li><strong>Import on iPhone or iPad.</strong> Save the .md file in Files, touch and hold it, tap <strong>Share</strong>, choose <strong>Notes</strong>, then import it as a new note or add it to an existing note.</li>
+            <li><strong>Review the note.</strong> Check headings, links, lists, tables and code. Markdown import converts supported syntax to rich text; review complex formatting and long conversations before relying on the note.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+    <section>
+      <div class="wrap">
+        <h2>Choose a workflow for your device</h2>
+        <div class="card-grid">
+          <article class="card">
+            <h3>Markdown import on Apple software 26 or later</h3>
+            <p>Use the downloaded .md file to preserve supported headings, lists and links as formatted note content. On Mac, use Notes' import command. On iPhone or iPad, share the file from Files to Notes.</p>
+          </article>
+          <article class="card">
+            <h3>Copy text on older versions</h3>
+            <p>If Markdown import is unavailable, open the export in a text editor and copy its contents into a new note. You can also copy readable text from a rendered preview. Notes for Mac can import .html and .txt files created with a local editor or converter. Plain text keeps the words and URLs, but may not preserve the original layout.</p>
+          </article>
+          <article class="card">
+            <h3>Formatting and attachments</h3>
+            <p>Check code blocks, wide tables and any links to images after import. A Markdown file can contain image references without embedding the original image files, so confirm that attachments you need are available separately.</p>
+          </article>
+          <article class="card">
+            <h3>Local export and Apple sync</h3>
+            <p>ChatVault processes and downloads the conversation locally. Importing or pasting into Apple Notes is a separate step. If you save the note in iCloud, Apple syncs it according to your Notes account settings.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section>
+      <div class="wrap">
+        <h2>Frequently asked questions</h2>
+        <div class="card-grid">
+          <article class="card"><h3>Can I export Claude and Gemini chats too?</h3><p>Yes. ChatVault supports open conversations from ChatGPT, Claude and Gemini. Export the conversation as Markdown, then import that file into Apple Notes using the workflow for your device.</p></article>
+          <article class="card"><h3>Does ChatVault send my conversation to Apple?</h3><p>ChatVault's export is local. Content moves to Apple Notes only when you choose to import or paste it there. Notes may sync imported content through the account you selected in the app.</p></article>
+          <article class="card"><h3>Do I need a particular Apple software version?</h3><p>Apple documents Markdown import for macOS 26, iOS 26, iPadOS 26 and later. On earlier versions, use a plain text or rendered preview copy workflow.</p></article>
+          <article class="card"><h3>Can I use HTML or plain text?</h3><p>ChatVault exports Markdown and JSON. Notes for Mac can import .html and .txt files made with another local tool. You can also copy readable text from a rendered preview into Notes on Mac, iPhone or iPad.</p></article>
+        </div>
+        <p class="section-lead section-lead-spaced">For other destinations, see the <a href="chatgpt-to-google-docs.html">Google Docs guide</a>, <a href="chatgpt-to-word-docx.html">Word guide</a>, <a href="obsidian.html">Obsidian workflow</a> and <a href="notion.html">Notion workflow</a>. See <a href="https://support.apple.com/en-sg/102223">Apple's instructions for importing notes and files</a> for current device-specific steps.</p>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <div class="footer-inner">
+        <span>ChatVault - Local-first AI chat backup for Chrome</span>
+        <div class="footer-links">
+          <a href="index.html">Home</a><a href="guide.html">Export Guide</a><a href="chatgpt-to-markdown.html">ChatGPT to Markdown</a><a href="chatgpt-to-json-csv.html">ChatGPT to JSON / CSV</a><a href="chatgpt-to-word-docx.html">ChatGPT to Word</a><a href="obsidian.html">Obsidian Workflow</a><a href="notion.html">Notion Workflow</a><a href="privacy.html">Privacy Policy</a><a href="mailto:experiwarrior@gmail.com">experiwarrior@gmail.com</a>
+        </div>
+      </div>
+      <p class="disclaimer">ChatVault is an independent tool and is not affiliated with OpenAI, Anthropic, Google, Obsidian or Notion. ChatGPT, Claude, Gemini, Obsidian and Notion are trademarks of their respective owners.</p>
+    </div>
+  </footer>
+</body>
+</html>

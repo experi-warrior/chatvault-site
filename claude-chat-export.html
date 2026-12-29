@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Export Claude Conversations with ChatVault | ChatVault</title>
+  <meta name="description" content="Export Claude.ai conversations locally with ChatVault. Keep code blocks and artifact summaries in Markdown, then use Obsidian, Notion, PDF or DOCX workflows.">
+  <meta name="theme-color" content="#0f1117">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://chatvault.experilab.top/claude-chat-export.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="ChatVault">
+  <meta property="og:url" content="https://chatvault.experilab.top/claude-chat-export.html">
+  <meta property="og:title" content="How to Export Claude Conversations with ChatVault">
+  <meta property="og:description" content="Export Claude.ai conversations locally with ChatVault. Keep code blocks and artifact summaries in Markdown, then use Obsidian, Notion, PDF or DOCX workflows.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Export Claude Conversations with ChatVault">
+  <meta name="twitter:description" content="A local-first workflow for preserving Claude conversations, code and artifact summaries.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%236c7cff'/%3E%3Cpath d='M18 20h28a6 6 0 0 1 6 6v14a6 6 0 0 1-6 6H32l-9 7v-7h-5a6 6 0 0 1-6-6V26a6 6 0 0 1 6-6z' fill='%23ffffff'/%3E%3Ccircle cx='32' cy='33' r='7' fill='%236c7cff'/%3E%3Ccircle cx='32' cy='31' r='3' fill='%23ffffff'/%3E%3Crect x='30.5' y='33' width='3' height='5' rx='1.5' fill='%23ffffff'/%3E%3C/svg%3E">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "How to Export Claude Conversations with ChatVault",
+    "description": "Export Claude.ai conversations locally with ChatVault. Keep code blocks and artifact summaries in Markdown, then use Obsidian, Notion, PDF or DOCX workflows.",
+    "url": "https://chatvault.experilab.top/claude-chat-export.html",
+    "mainEntityOfPage": "https://chatvault.experilab.top/claude-chat-export.html",
+    "author": { "@type": "Organization", "name": "ChatVault" },
+    "publisher": { "@type": "Organization", "name": "ChatVault", "email": "experiwarrior@gmail.com" }
+  }
+  </script>
+  <style>
+    :root { --bg: #0f1117; --surface: #171a23; --surface-2: #1f2330; --border: #2b3040; --text: #eef1f7; --muted: #9aa3b5; --accent: #6c7cff; --accent-hover: #7f8dff; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 16px; line-height: 1.65; }
+    a { color: var(--accent); }
+    a:hover { color: var(--accent-hover); }
+    .wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+    .topbar { border-bottom: 1px solid var(--border); background: rgba(15, 17, 23, .92); position: sticky; top: 0; z-index: 10; }
+    .topbar-inner, .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .topbar-inner { padding: 14px 0; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 700; font-size: 18px; }
+    .brand-mark { width: 32px; height: 32px; display: block; }
+    .nav, .footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; font-size: 14px; }
+    .nav a, .footer-links a { color: var(--muted); text-decoration: none; }
+    .nav a[aria-current="page"], .nav a:hover, .footer-links a:hover { color: var(--text); }
+    .hero { padding: 64px 0 44px; background: radial-gradient(900px 420px at 80% -10%, rgba(108,124,255,.24), transparent 70%), radial-gradient(700px 320px at 0% 20%, rgba(61,220,151,.08), transparent 70%); border-bottom: 1px solid var(--border); }
+    .eyebrow { display: inline-block; padding: 4px 10px; border-radius: 999px; background: rgba(108,124,255,.16); border: 1px solid rgba(108,124,255,.35); color: #b9c1ff; font-size: 13px; font-weight: 600; margin-bottom: 18px; }
+    h1 { margin: 0 0 18px; font-size: 40px; line-height: 1.14; letter-spacing: -.02em; max-width: 880px; }
+    .lead { margin: 0 0 24px; color: var(--muted); font-size: 18px; max-width: 760px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); border-radius: 10px; padding: 12px 18px; font-size: 15px; font-weight: 600; text-decoration: none; line-height: 1.2; }
+    .btn:hover { border-color: var(--accent); color: var(--text); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    section { padding: 52px 0; }
+    section + section { border-top: 1px solid var(--border); }
+    h2 { margin: 0 0 12px; font-size: 28px; line-height: 1.22; }
+    h3 { margin: 0 0 8px; font-size: 18px; }
+    .section-lead { margin: 0 0 28px; color: var(--muted); max-width: 760px; }
+    .section-lead-spaced { margin-top: 24px; }
+    .card-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .card, .steps { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 22px; }
+    .card p { margin: 0 0 12px; color: var(--muted); font-size: 15px; }
+    .card p:last-child { margin-bottom: 0; }
+    .steps ol { margin: 0; padding-left: 22px; color: var(--muted); font-size: 15px; }
+    .steps li { margin-bottom: 12px; }
+    .steps li:last-child { margin-bottom: 0; }
+    .steps strong { color: var(--text); }
+    footer { border-top: 1px solid var(--border); padding: 26px 0 34px; color: var(--muted); font-size: 13px; }
+    .disclaimer { margin-top: 14px; font-size: 12px; color: #7b8498; }
+    @media (max-width: 860px) { .card-grid { grid-template-columns: 1fr; } h1 { font-size: 32px; } .hero { padding: 48px 0 36px; } section { padding: 42px 0; } }
+    @media (max-width: 640px) { .wrap { padding: 0 18px; } .nav a.nav-hide { display: none; } h1 { font-size: 28px; } h2 { font-size: 24px; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html" aria-label="ChatVault home">
+        <svg class="brand-mark" viewBox="0 0 64 64" role="img" aria-hidden="true"><defs><linearGradient id="cv-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7f8dff"></stop><stop offset="1" stop-color="#4f5ef0"></stop></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#cv-grad)"></rect><path d="M18 20h28a6 6 0 0 1 6 6v14a6 6 0 0 1-6 6H32l-9 7v-7h-5a6 6 0 0 1-6-6V26a6 6 0 0 1 6-6z" fill="#fff"></path><circle cx="32" cy="33" r="7" fill="#4f5ef0"></circle><circle cx="32" cy="31" r="3" fill="#fff"></circle><rect x="30.5" y="33" width="3" height="5" rx="1.5" fill="#fff"></rect></svg>
+        ChatVault
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="guide.html">Guide</a>
+        <a class="nav-hide" href="chatgpt-to-markdown.html">Markdown</a>
+        <a class="nav-hide" href="claude-chat-export.html" aria-current="page">Claude export</a>
+        <a href="index.html#pricing">Pricing</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <span class="eyebrow">Claude export guide</span>
+        <h1>How to Export Claude Conversations</h1>
+        <p class="lead">Save an open Claude.ai conversation with one click as a local Markdown file. ChatVault keeps message structure and code blocks readable, and includes artifact summaries when Claude presents artifact content in the conversation. Use the file in Obsidian, sync to your own Notion workspace, or create PDF and DOCX copies in a document editor.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#steps">See the steps</a>
+          <a class="btn" href="obsidian.html">Claude to Obsidian guide</a>
+        </div>
+      </div>
+    </section>
+    <section id="steps">
+      <div class="wrap">
+        <h2>Export a Claude conversation in three steps</h2>
+        <p class="section-lead">ChatVault reads the open conversation in your browser and creates the Markdown export locally. Open the full chat first so its messages are loaded.</p>
+        <div class="steps">
+          <ol>
+            <li><strong>Open the Claude conversation.</strong> In Chrome, go to the Claude.ai chat you want to keep and make sure the conversation has finished loading.</li>
+            <li><strong>Choose Export to Obsidian (.md).</strong> Open ChatVault and click the export button. A Markdown file named after the conversation downloads to your device.</li>
+            <li><strong>Choose where to use the file.</strong> Move it into an Obsidian vault, open it in a Markdown editor, or configure your own Notion integration and click Sync. Review the saved file for completeness.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+    <section>
+      <div class="wrap">
+        <h2>What the export keeps</h2>
+        <div class="card-grid">
+          <article class="card"><h3>Code blocks and formatting</h3><p>Markdown preserves message headings, lists, links and fenced code blocks with detected language labels. In your editor, check long code lines and tables for readability.</p></article>
+          <article class="card"><h3>Claude artifacts</h3><p>Artifact text that Claude includes in the conversation can be retained as part of the message content. ChatVault does not separately download or package standalone artifact files, so open and save those files directly from Claude when needed.</p></article>
+          <article class="card"><h3>Obsidian and Markdown</h3><p>The downloaded .md file is a standard Markdown note with YAML frontmatter. Move it into your vault and Obsidian can index it alongside your other notes. See the <a href="obsidian.html">Obsidian workflow</a> for details.</p></article>
+          <article class="card"><h3>Notion, PDF and DOCX</h3><p>Notion sync is optional and sends content to your own workspace only after you configure your token and click Sync. For PDF or DOCX, open the Markdown in an editor and use its print or document export workflow. ChatVault itself downloads Markdown.</p></article>
+        </div>
+      </div>
+    </section>
+    <section>
+      <div class="wrap">
+        <h2>Frequently asked questions</h2>
+        <div class="card-grid">
+          <article class="card"><h3>Does ChatVault export Claude chats locally?</h3><p>Yes. The one-click Markdown export is generated in Chrome and downloaded to your device. ChatVault does not send chat content to its own server.</p></article>
+          <article class="card"><h3>Can I export Claude conversations directly as PDF or DOCX?</h3><p>ChatVault creates Markdown files. Open the file in a Markdown or document editor to print or save a PDF, or convert the rendered content to DOCX.</p></article>
+          <article class="card"><h3>Does it save every Claude artifact file?</h3><p>No. It exports conversation content, including artifact summaries or text present in messages. Download standalone artifact files from Claude separately.</p></article>
+          <article class="card"><h3>Can I send a chat to Notion?</h3><p>Yes, using the optional Notion integration. You provide your own token and database, then choose Sync. That action sends the conversation to your Notion workspace.</p></article>
+        </div>
+        <p class="section-lead section-lead-spaced">Explore related workflows: <a href="chatgpt-to-markdown.html">Markdown export</a>, <a href="chatgpt-to-word-docx.html">DOCX</a>, <a href="chatgpt-export-pdf.html">PDF</a>, <a href="obsidian.html">Obsidian</a> and <a href="notion.html">Notion</a>. ChatVault also exports conversations from <a href="chatgpt-to-google-docs.html">ChatGPT</a> and supports <a href="chatgpt-to-apple-notes.html">Apple Notes workflows</a>.</p>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <div class="footer-inner">
+        <span>ChatVault - Local-first AI chat backup for Chrome</span>
+        <div class="footer-links">
+          <a href="index.html">Home</a><a href="guide.html">Export Guide</a><a href="chatgpt-to-markdown.html">ChatGPT to Markdown</a><a href="chatgpt-to-json-csv.html">ChatGPT to JSON / CSV</a><a href="chatgpt-to-word-docx.html">ChatGPT to Word</a><a href="obsidian.html">Obsidian Workflow</a><a href="notion.html">Notion Workflow</a><a href="privacy.html">Privacy Policy</a><a href="mailto:experiwarrior@gmail.com">experiwarrior@gmail.com</a>
+        </div>
+      </div>
+      <p class="disclaimer">ChatVault is an independent tool and is not affiliated with OpenAI, Anthropic, Google, Obsidian or Notion. ChatGPT, Claude, Gemini, Obsidian and Notion are trademarks of their respective owners.</p>
+    </div>
+  </footer>
+</body>
+</html>

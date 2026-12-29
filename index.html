@@ -117,11 +117,13 @@
   <style>
     :root {
       --bg: #0d0e10;
-      --surface: #16181c;
-      --line: #262930;
+      --surface: #191c21;
+      --line: #343942;
       --ink: #eef0f3;
-      --muted: #9297a1;
-      --soft: #c7cbd2;
+      --muted: #b6bdc8;
+      --soft: #d7dce4;
+      --accent: #10b981;
+      --accent-ink: #06251b;
       --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
       --sans: Arial, Helvetica, sans-serif;
     }
@@ -138,7 +140,7 @@
       margin: 0;
       background: var(--bg);
       color: var(--ink);
-      font: 14px/1.5 var(--sans);
+      font: 14px/1.6 var(--sans);
     }
 
     a {
@@ -202,7 +204,7 @@
     }
 
     .intro {
-      padding: 60px 0 34px;
+      padding: 80px 0;
       display: grid;
       grid-template-columns: 1fr 250px;
       align-items: end;
@@ -231,6 +233,56 @@
       margin: 16px 0 0;
     }
 
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      margin-top: 22px;
+      padding: 0 20px;
+      border: 1px solid var(--accent);
+      border-radius: 6px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font: 700 13px var(--sans);
+      text-decoration: none;
+    }
+
+    .hero-cta:hover,
+    .checkout.featured:hover {
+      background: #34d399;
+      border-color: #34d399;
+    }
+
+    .value-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 0 0 72px;
+    }
+
+    .value-item {
+      padding: 15px 17px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--surface);
+    }
+
+    .value-item strong {
+      display: block;
+      color: var(--ink);
+      font-size: 16px;
+      line-height: 1.35;
+      letter-spacing: -0.02em;
+    }
+
+    .value-item span {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
     .cli {
       border: 1px solid var(--line);
       background: var(--surface);
@@ -251,6 +303,7 @@
     .frame {
       border: 1px solid var(--line);
       background: var(--surface);
+      margin-bottom: 80px;
     }
 
     .framebar {
@@ -377,11 +430,12 @@
     .price {
       border-top: 1px solid var(--line);
       border-bottom: 1px solid var(--line);
-      margin-top: 30px;
-      padding: 24px 0;
+      margin-top: 0;
+      padding: 80px 0;
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      align-items: start;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      align-items: stretch;
     }
 
     .price h2 {
@@ -396,12 +450,27 @@
 
     .plan {
       min-width: 0;
-      padding-right: 24px;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      margin: 0;
+      transform: none;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--surface);
     }
 
-    .plan + .plan {
+    .plan.recommended {
+      margin-top: 0;
+      padding: 16px;
+      border: 1px solid #087f5b;
+      border-radius: 6px;
+      background: #111a18;
+    }
+
+    .plan + .plan:not(.recommended) {
       border-left: 1px solid var(--line);
-      padding-left: 24px;
     }
 
     .plan span {
@@ -425,16 +494,30 @@
     }
 
     .checkout {
-      display: inline-block;
-      font: 11px var(--mono);
-      color: var(--soft);
-      text-decoration: underline;
-      text-decoration-color: #555;
+      display: inline-flex;
+      min-height: 40px;
+      align-items: center;
+      justify-content: center;
+      padding: 0 13px;
+      border: 1px solid #555d69;
+      border-radius: 5px;
+      color: var(--ink);
+      font: 12px var(--mono);
+      text-decoration: none;
+      margin-top: auto;
+      align-self: flex-start;
     }
 
     .checkout:hover {
-      color: var(--ink);
-      text-decoration-color: var(--ink);
+      border-color: var(--soft);
+      background: #242830;
+    }
+
+    .checkout.featured {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 700;
     }
 
     .note {
@@ -444,7 +527,7 @@
     }
 
     #faq {
-      padding: 34px 0 10px;
+      padding: 80px 0;
     }
 
     .sec {
@@ -492,7 +575,7 @@
     }
 
     .foot {
-      padding: 19px 0;
+      padding: 72px 0 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -514,7 +597,7 @@
     .legal {
       margin: 0;
       padding: 0 0 26px;
-      color: #6f747e;
+      color: #aeb5c0;
       font-size: 11px;
       line-height: 1.6;
     }
@@ -526,7 +609,7 @@
 
       .intro {
         display: block;
-        padding: 45px 0 24px;
+        padding: 72px 0;
       }
 
       .intro h1 {
@@ -535,6 +618,20 @@
 
       .cli {
         margin-top: 21px;
+      }
+
+      .value-strip {
+        grid-template-columns: 1fr;
+        gap: 8px;
+        margin-bottom: 72px;
+      }
+
+      .value-item {
+        padding: 12px 14px;
+      }
+
+      .value-item strong {
+        font-size: 15px;
       }
 
       .framebar {
@@ -568,19 +665,22 @@
       }
 
       .price {
-        grid-template-columns: 1fr;
-        gap: 16px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
       }
 
       .plan {
-        padding-right: 0;
+        padding: 14px;
       }
 
-      .plan + .plan {
-        border-left: 0;
-        border-top: 1px solid var(--line);
-        padding-left: 0;
-        padding-top: 16px;
+      .plan.recommended {
+        margin-top: 0;
+        padding: 14px;
+        border: 1px solid #087f5b;
+      }
+
+      #faq {
+        padding: 72px 0;
       }
 
       .faq-grid {
@@ -624,7 +724,8 @@
         <div>
           <div class="kicker">Keep the conversation. Own the file.</div>
           <h1>A clean export path for your AI work.</h1>
-          <p>Save ChatGPT, Claude and Gemini chats to Markdown and the tools around it.</p>
+          <p>Keep AI conversations in clean files you control.</p>
+          <a class="hero-cta" href="#pricing">See plans and pricing</a>
         </div>
         <div class="cli" aria-label="How ChatVault runs">
           <span class="dim">$</span> chatvault export current<br>
@@ -650,27 +751,24 @@
         <div class="split">
           <div class="pane">
             <div class="panehead">01 / Raw file</div>
-            <pre id="raw"><span class="key"># A plan for a quiet weekend</span>
+            <pre id="raw"><span class="key"># Weekend plan</span>
 
 <span class="key">## User</span>
 
-Find a simple way to plan two days
-without scheduling every hour.
+Plan an open weekend.
 
 <span class="key">## Assistant</span>
 
-Start with one fixed plan each day.
-Leave the rest open for a walk, a meal,
-or a change of mind.</pre>
+Choose one daily plan; leave room to wander.</pre>
           </div>
           <div class="pane">
             <div class="panehead">02 / Reading view</div>
             <article id="rendered" class="render">
-              <h2>A plan for a quiet weekend</h2>
+              <h2>Weekend plan</h2>
               <h3>User</h3>
-              <p>Find a simple way to plan two days without scheduling every hour.</p>
+              <p>Plan an open weekend.</p>
               <h3>Assistant</h3>
-              <p>Start with one fixed plan each day. Leave the rest open for a walk, a meal, or a change of mind.</p>
+              <p>Choose one daily plan; leave room to wander.</p>
             </article>
           </div>
         </div>
@@ -681,46 +779,50 @@ or a change of mind.</pre>
       </section>
 
       <section id="pricing" class="price" aria-label="Pricing">
-        <h2>Pro access</h2>
+        <h2>Simple plans</h2>
+        <div class="plan">
+          <span>Free</span>
+          <strong>$0</strong>
+          <p>10 exports/day, 10 chats, Markdown.</p>
+        </div>
         <div class="plan">
           <span>Monthly</span>
           <strong>$4.99/mo</strong>
-          <p>Unlimited exports, unlimited local vault and daily auto-backup.</p>
-          <a class="checkout" href="https://www.creem.io/product/prod_6fp8NOfHZjjB8tBUZhPBda" data-checkout-url="https://www.creem.io/product/prod_6fp8NOfHZjjB8tBUZhPBda" target="_blank" rel="noopener">Get monthly -&gt;</a>
+          <p>Unlimited exports and daily backup.</p>
+          <a class="checkout" href="https://www.creem.io/product/prod_6fp8NOfHZjjB8tBUZhPBda" data-checkout-url="https://www.creem.io/product/prod_6fp8NOfHZjjB8tBUZhPBda" target="_blank" rel="noopener">Choose monthly</a>
         </div>
         <div class="plan">
           <span>Yearly</span>
           <strong>$39/yr</strong>
-          <p>Same Pro features, billed once a year.</p>
-          <a class="checkout" href="https://www.creem.io/product/prod_4eTX45V91BNGP8kNvIgTCt" data-checkout-url="https://www.creem.io/product/prod_4eTX45V91BNGP8kNvIgTCt" target="_blank" rel="noopener">Get yearly -&gt;</a>
+          <p>Unlimited Pro, billed yearly.</p>
+          <a class="checkout" href="https://www.creem.io/product/prod_4eTX45V91BNGP8kNvIgTCt" data-checkout-url="https://www.creem.io/product/prod_4eTX45V91BNGP8kNvIgTCt" target="_blank" rel="noopener">Choose yearly</a>
         </div>
-        <div class="plan">
+        <div class="plan recommended">
           <span>Lifetime</span>
           <strong>$59 lifetime</strong>
-          <p>One-time payment, all future Pro features included.</p>
-          <a class="checkout" href="https://www.creem.io/product/prod_2hiP8rvHIptctTAW27l4Mf" data-checkout-url="https://www.creem.io/product/prod_2hiP8rvHIptctTAW27l4Mf" target="_blank" rel="noopener">Get lifetime -&gt;</a>
+          <p>One payment for lifetime Pro.</p>
+          <a class="checkout featured" href="https://www.creem.io/product/prod_2hiP8rvHIptctTAW27l4Mf" data-checkout-url="https://www.creem.io/product/prod_2hiP8rvHIptctTAW27l4Mf" target="_blank" rel="noopener">Choose lifetime</a>
         </div>
       </section>
-      <p class="note">Free plan: Markdown export, local vault and bundles, 10 exports per day and 10 saved conversations. Pro adds unlimited exports, unlimited vault space and daily auto-backup. Payments are handled by Creem as merchant of record. Checkout links are connected and activate once Creem verification is complete. The extension is free to use in v0.1.0.</p>
 
       <section id="faq">
         <h2 class="sec">Frequently asked questions</h2>
         <div class="faq-grid">
           <article class="faq-item">
             <h3>Is ChatVault local-first and private?</h3>
-            <p>Yes. ChatVault is 100% local-first. Conversation parsing and export happen inside your browser, there is no ChatVault server, and chat content is never uploaded. The only optional outbound call is to your own Notion workspace when you click sync.</p>
+            <p>Chats stay in your browser; optional sync goes to your Notion workspace.</p>
           </article>
           <article class="faq-item">
             <h3>Which AI platforms does ChatVault support?</h3>
-            <p>ChatVault supports ChatGPT (chatgpt.com), Claude (claude.ai) and Gemini (gemini.google.com) and exports conversations to Markdown, local JSON backups and your own Notion database.</p>
+            <p>Export ChatGPT, Claude and Gemini chats as Markdown, JSON or Notion pages.</p>
           </article>
           <article class="faq-item">
             <h3>How much does ChatVault cost and is there a free tier?</h3>
-            <p>Yes. The Free plan includes Markdown export, local vault storage and bundles with 10 exports per day and 10 saved conversations. Pro is $4.99 per month, $39 per year or $59 lifetime for unlimited exports, unlimited saved conversations and daily auto-backup.</p>
+            <p>Free includes 10 daily exports; Pro starts at $4.99 monthly.</p>
           </article>
           <article class="faq-item">
             <h3>How do refunds and support work?</h3>
-            <p>For refund requests or support, email <a href="mailto:experiwarrior@gmail.com">experiwarrior@gmail.com</a>. Payments are handled by Creem as merchant of record.</p>
+            <p>Email <a href="mailto:experiwarrior@gmail.com">support</a>; Creem handles payments.</p>
           </article>
         </div>
       </section>
@@ -741,12 +843,12 @@ or a change of mind.</pre>
         </nav>
         <a href="mailto:experiwarrior@gmail.com">experiwarrior@gmail.com</a>
       </div>
-      <p class="legal">ChatVault is an independent tool and is not affiliated with OpenAI, Anthropic, Google or Notion. ChatGPT, Claude, Gemini, Obsidian and Notion are trademarks of their respective owners.</p>
+      <p class="legal">ChatVault is independent and unaffiliated with OpenAI, Anthropic, Google or Notion. Trademarks belong to their respective owners.</p>
     </footer>
   </div>
   <script>
     const data = {
-      Markdown: ['MARKDOWN · UTF-8 · 2 MESSAGES', '# A plan for a quiet weekend\n\n## User\n\nFind a simple way to plan two days without scheduling every hour.\n\n## Assistant\n\nStart with one fixed plan each day. Leave the rest open for a walk, a meal, or a change of mind.'],
+      Markdown: ['MARKDOWN · UTF-8 · 2 MESSAGES', '# Weekend plan\n\n## User\n\nPlan an open weekend.\n\n## Assistant\n\nChoose one daily plan; leave room to wander.'],
       Obsidian: ['OBSIDIAN NOTE · WEEKEND.MD', '# A plan for a quiet weekend\n\n#weekend #chatgpt\n\n## User\nFind a simple way to plan two days.\n\n## Assistant\nStart with one fixed plan each day.'],
       Notion: ['NOTION PAGE · CHATVAULT', 'A plan for a quiet weekend\n\nSource: ChatGPT\n\nUser\nFind a simple way to plan two days.\n\nAssistant\nStart with one fixed plan each day.'],
       PDF: ['PRINT VIEW · EXPORT.PDF', 'A plan for a quiet weekend\n\nUSER\nFind a simple way to plan two days without scheduling every hour.\n\nASSISTANT\nStart with one fixed plan each day.'],

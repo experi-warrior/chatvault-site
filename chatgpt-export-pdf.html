@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Export a ChatGPT Conversation to PDF | ChatVault</title>
+  <meta name="description" content="Save a ChatGPT conversation as a PDF in Chrome. Check long replies and wide tables, or export editable Markdown with ChatVault before printing.">
+  <meta name="theme-color" content="#0f1117">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://chatvault.experilab.top/chatgpt-export-pdf.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="ChatVault">
+  <meta property="og:url" content="https://chatvault.experilab.top/chatgpt-export-pdf.html">
+  <meta property="og:title" content="How to Export a ChatGPT Conversation to PDF">
+  <meta property="og:description" content="Save a ChatGPT conversation as a PDF in Chrome. Check long replies and wide tables, or export editable Markdown with ChatVault before printing.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="How to Export a ChatGPT Conversation to PDF">
+  <meta name="twitter:description" content="Save a ChatGPT conversation as a PDF in Chrome. Check long replies and wide tables, or export editable Markdown with ChatVault before printing.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%236c7cff'/%3E%3Cpath d='M18 20h28a6 6 0 0 1 6 6v14a6 6 0 0 1-6 6H32l-9 7v-7h-5a6 6 0 0 1-6-6V26a6 6 0 0 1 6-6z' fill='%23ffffff'/%3E%3Ccircle cx='32' cy='33' r='7' fill='%236c7cff'/%3E%3Ccircle cx='32' cy='31' r='3' fill='%23ffffff'/%3E%3Crect x='30.5' y='33' width='3' height='5' rx='1.5' fill='%23ffffff'/%3E%3C/svg%3E">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "How to Export a ChatGPT Conversation to PDF",
+    "description": "Save a ChatGPT conversation as a PDF in Chrome. Check long replies and wide tables, or export editable Markdown with ChatVault before printing.",
+    "url": "https://chatvault.experilab.top/chatgpt-export-pdf.html",
+    "mainEntityOfPage": "https://chatvault.experilab.top/chatgpt-export-pdf.html",
+    "author": {
+      "@type": "Organization",
+      "name": "ChatVault"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "ChatVault",
+      "email": "experiwarrior@gmail.com"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "How to Export a ChatGPT Conversation to PDF",
+    "step": [
+      {
+        "@type": "HowToStep",
+        "name": "Load the conversation.",
+        "text": "Open the chat in Chrome and scroll back to the first prompt. Expand any sections you want to include."
+      },
+      {
+        "@type": "HowToStep",
+        "name": "Open the print dialog.",
+        "text": "Press Ctrl+P on Windows or Linux, or Command+P on Mac. Choose Save as PDF under Destination."
+      },
+      {
+        "@type": "HowToStep",
+        "name": "Check the preview.",
+        "text": "Look for the first prompt and the last reply. Check the right edge of wide tables and code blocks. Try landscape orientation or reduce the scale if text is cut off."
+      },
+      {
+        "@type": "HowToStep",
+        "name": "Save and verify the PDF.",
+        "text": "Click Save, choose a local folder and open the file. Search for a phrase from the middle of the conversation to check that it made it into the PDF."
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Can I save a ChatGPT chat as a PDF for free?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Chrome can save a page as a PDF without an extension. For a short conversation, start with print preview."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does ChatVault export directly to PDF?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. ChatVault exports Markdown and JSON. To make a PDF, open the Markdown file in an editor with print preview and print the formatted note to PDF."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why are messages missing from my PDF?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The page may only have loaded part of a long chat. Check the missing messages in the original thread and preview again. ChatVault also needs the messages to be loaded before export."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does ChatVault upload my conversation?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Markdown export and backup run locally in your browser. ChatVault only sends chat content to Notion if you configure your own workspace and click Sync."
+        }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --surface: #171a23;
+      --surface-2: #1f2330;
+      --border: #2b3040;
+      --text: #eef1f7;
+      --muted: #9aa3b5;
+      --accent: #6c7cff;
+      --accent-hover: #7f8dff;
+      --accent-text: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 80px;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+
+    a {
+      color: var(--accent);
+    }
+
+    a:hover {
+      color: var(--accent-hover);
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .topbar {
+      border-bottom: 1px solid var(--border);
+      background: rgba(15, 17, 23, 0.92);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 18px;
+    }
+
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: block;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 14px;
+    }
+
+    .nav a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .nav a:hover,
+    .nav a[aria-current="page"] {
+      color: var(--text);
+    }
+
+    .hero {
+      padding: 64px 0 44px;
+      background:
+        radial-gradient(900px 420px at 80% -10%, rgba(108, 124, 255, 0.24), transparent 70%),
+        radial-gradient(700px 320px at 0% 20%, rgba(61, 220, 151, 0.08), transparent 70%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(108, 124, 255, 0.16);
+      border: 1px solid rgba(108, 124, 255, 0.35);
+      color: #b9c1ff;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      margin: 0 0 18px;
+      font-size: 40px;
+      line-height: 1.14;
+      letter-spacing: -0.02em;
+      max-width: 880px;
+    }
+
+    .lead {
+      margin: 0 0 24px;
+      color: var(--muted);
+      font-size: 18px;
+      max-width: 760px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 12px 18px;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      line-height: 1.2;
+    }
+
+    .btn:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: var(--accent-text);
+    }
+
+    .hero-note {
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    section {
+      padding: 52px 0;
+    }
+
+    section + section {
+      border-top: 1px solid var(--border);
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 28px;
+      line-height: 1.22;
+      letter-spacing: -0.01em;
+    }
+
+    h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+    }
+
+    .section-lead {
+      margin: 0 0 28px;
+      color: var(--muted);
+      max-width: 760px;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+    }
+
+    .card p {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .steps {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 26px;
+    }
+
+    .steps ol {
+      margin: 0;
+      padding-left: 22px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .steps li {
+      margin-bottom: 12px;
+    }
+
+    .steps li:last-child {
+      margin-bottom: 0;
+    }
+
+    .steps li strong {
+      color: var(--text);
+    }
+
+    .faq {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .faq-item h3 {
+      margin: 0 0 8px;
+      font-size: 16px;
+    }
+
+    .faq-item p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 26px 0 34px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-links a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: var(--text);
+    }
+
+    .disclaimer {
+      margin-top: 14px;
+      font-size: 12px;
+      color: #7b8498;
+    }
+
+    @media (max-width: 860px) {
+      .card-grid {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        font-size: 32px;
+      }
+
+      .hero {
+        padding: 48px 0 36px;
+      }
+
+      section {
+        padding: 42px 0;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .wrap {
+        padding: 0 18px;
+      }
+
+      .nav a.nav-hide {
+        display: none;
+      }
+
+      .faq {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        font-size: 28px;
+      }
+
+      h2 {
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html" aria-label="ChatVault home">
+        <svg class="brand-mark" viewBox="0 0 64 64" role="img" aria-hidden="true">
+          <defs>
+            <linearGradient id="cv-grad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#7f8dff"></stop>
+              <stop offset="1" stop-color="#4f5ef0"></stop>
+            </linearGradient>
+          </defs>
+          <rect width="64" height="64" rx="16" fill="url(#cv-grad)"></rect>
+          <path d="M18 20h28a6 6 0 0 1 6 6v14a6 6 0 0 1-6 6H32l-9 7v-7h-5a6 6 0 0 1-6-6V26a6 6 0 0 1 6-6z" fill="#ffffff"></path>
+          <circle cx="32" cy="33" r="7" fill="#4f5ef0"></circle>
+          <circle cx="32" cy="31" r="3" fill="#ffffff"></circle>
+          <rect x="30.5" y="33" width="3" height="5" rx="1.5" fill="#ffffff"></rect>
+        </svg>
+        ChatVault
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="guide.html">Guide</a>
+        <a class="nav-hide" href="chatgpt-to-markdown.html">Markdown</a>
+        <a class="nav-hide" href="chatgpt-export-pdf.html" aria-current="page">ChatGPT to PDF</a>
+        <a href="index.html#pricing">Pricing</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <span class="eyebrow">ChatGPT export guide</span>
+        <h1>How to Export a ChatGPT Conversation to PDF</h1>
+        <p class="lead">For a quick copy, open the chat in Chrome, press Ctrl+P or Command+P and choose Save as PDF. If the preview cuts off code or includes unwanted controls, start with an editable Markdown copy so you can clean up the layout before printing.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#how-to">Print from Chrome</a>
+          <a class="btn" href="#markdown">Prepare a clean copy</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="how-to">
+      <div class="wrap">
+        <h2>Save the open chat as a PDF in Chrome</h2>
+        <p class="section-lead">Printing uses the page layout. A reply can span several pages, so check the breaks before sharing the file.</p>
+        <div class="steps">
+          <ol>
+            <li><strong>Load the conversation.</strong> Open the chat in Chrome and scroll back to the first prompt. Expand any sections you want to include.</li>
+            <li><strong>Open the print dialog.</strong> Press Ctrl+P on Windows or Linux, or Command+P on Mac. Choose Save as PDF under Destination.</li>
+            <li><strong>Check the preview.</strong> Look for the first prompt and the last reply. Check the right edge of wide tables and code blocks. Try landscape orientation or reduce the scale if text is cut off.</li>
+            <li><strong>Save and verify the PDF.</strong> Click Save, choose a local folder and open the file. Search for a phrase from the middle of the conversation to check that it made it into the PDF.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section id="markdown">
+      <div class="wrap">
+        <h2>Keep an editable backup and print a clean copy</h2>
+        <p class="section-lead">An account data export is useful for archiving your history. For a single conversation, ChatVault separates your prompts from the replies and keeps headings, links, tables and fenced code blocks in Markdown.</p>
+        <div class="card-grid">
+          <article class="card">
+            <h3>1. Export Markdown in one click</h3>
+            <p>Open ChatVault on the loaded chat. Click <strong>Export to Obsidian (.md)</strong> to save the conversation in your local vault and download a Markdown file. You can open it in any Markdown editor.</p>
+            <p><a href="chatgpt-to-markdown.html">Preview the Markdown format</a></p>
+          </article>
+          <article class="card">
+            <h3>2. Print the formatted note</h3>
+            <p>Open a working copy in <a href="obsidian.html">Obsidian</a> or another Markdown editor. Remove private details and the source URL before sharing. Check how long code lines wrap in the rendered preview, then use the editor's PDF export or print dialog.</p>
+            <p>Keep the original .md file for future edits.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="wrap">
+        <h2>Frequently asked questions</h2>
+        <div class="faq">
+          <article class="faq-item">
+            <h3>Can I save a ChatGPT chat as a PDF for free?</h3>
+            <p>Yes. Chrome can save a page as a PDF without an extension. For a short conversation, start with print preview.</p>
+          </article>
+          <article class="faq-item">
+            <h3>Does ChatVault export directly to PDF?</h3>
+            <p>No. ChatVault exports Markdown and JSON. To make a PDF, open the Markdown file in an editor with print preview and print the formatted note to PDF.</p>
+          </article>
+          <article class="faq-item">
+            <h3>Why are messages missing from my PDF?</h3>
+            <p>The page may only have loaded part of a long chat. Check the missing messages in the original thread and preview again. ChatVault also needs the messages to be loaded before export.</p>
+          </article>
+          <article class="faq-item">
+            <h3>Does ChatVault upload my conversation?</h3>
+            <p>Markdown export and backup run locally in your browser. ChatVault only sends chat content to Notion if you configure your own workspace and click Sync.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="wrap">
+        <h2>ChatVault plans</h2>
+        <p class="section-lead">Free includes 10 exports per day and 10 saved conversations. Pro adds unlimited exports, unlimited saved conversations and daily backups of open chats for $4.99/mo, $39/yr or $59 lifetime.</p>
+        <a class="btn btn-primary" href="https://chatvault.experilab.top/">Check ChatVault launch updates</a>
+        <p class="hero-note">ChatVault is in pre-launch. You can use Chrome's Save as PDF today.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-inner">
+        <span>ChatVault - Local-first AI chat backup for Chrome</span>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="guide.html">Export Guide</a>
+          <a href="chatgpt-to-markdown.html">ChatGPT to Markdown</a>
+          <a href="obsidian.html">Obsidian Workflow</a>
+          <a href="notion.html">Notion Workflow</a>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="mailto:experiwarrior@gmail.com">experiwarrior@gmail.com</a>
+        </div>
+      </div>
+      <p class="disclaimer">ChatVault is an independent tool and is not affiliated with OpenAI, Anthropic, Google, Obsidian or Notion. ChatGPT, Claude, Gemini, Obsidian and Notion are trademarks of their respective owners.</p>
+    </div>
+  </footer>
+</body>
+</html>

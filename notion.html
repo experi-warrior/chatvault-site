@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Export ChatGPT, Claude, and Gemini Conversations to Notion (Direct &amp; Private)</title>
+  <meta name="description" content="Step-by-step guide to sync ChatGPT, Claude and Gemini conversations directly to your own Notion database with your own integration token. No third-party cloud relay and no ChatVault server.">
+  <meta name="theme-color" content="#0f1117">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://chatvault.experilab.top/notion.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="ChatVault">
+  <meta property="og:url" content="https://chatvault.experilab.top/notion.html">
+  <meta property="og:title" content="Export ChatGPT, Claude, and Gemini Conversations to Notion (Direct &amp; Private)">
+  <meta property="og:description" content="Connect your own Notion integration token and database, then send a ChatGPT, Claude or Gemini conversation straight from your browser to Notion.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Export ChatGPT, Claude, and Gemini Conversations to Notion">
+  <meta name="twitter:description" content="A direct, local-first Notion sync workflow with no middleman server and no third-party cloud relay.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%236c7cff'/%3E%3Cpath d='M18 20h28a6 6 0 0 1 6 6v14a6 6 0 0 1-6 6H32l-9 7v-7h-5a6 6 0 0 1-6-6V26a6 6 0 0 1 6-6z' fill='%23ffffff'/%3E%3Ccircle cx='32' cy='33' r='7' fill='%236c7cff'/%3E%3Ccircle cx='32' cy='31' r='3' fill='%23ffffff'/%3E%3Crect x='30.5' y='33' width='3' height='5' rx='1.5' fill='%23ffffff'/%3E%3C/svg%3E">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Export ChatGPT, Claude, and Gemini Conversations to Notion (Direct & Private)",
+    "description": "Step-by-step guide to connect your own Notion integration token and database so ChatVault can send ChatGPT, Claude and Gemini conversations directly to Notion from your browser, without a middleman server.",
+    "url": "https://chatvault.experilab.top/notion.html",
+    "mainEntityOfPage": "https://chatvault.experilab.top/notion.html",
+    "author": {
+      "@type": "Organization",
+      "name": "ChatVault"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "ChatVault",
+      "email": "experiwarrior@gmail.com"
+    }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --surface: #171a23;
+      --surface-2: #1f2330;
+      --border: #2b3040;
+      --text: #eef1f7;
+      --muted: #9aa3b5;
+      --accent: #6c7cff;
+      --accent-hover: #7f8dff;
+      --accent-text: #ffffff;
+      --success: #3ddc97;
+      --warning: #ffb454;
+      --badge-bg: #252a3a;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+
+    a {
+      color: var(--accent);
+    }
+
+    a:hover {
+      color: var(--accent-hover);
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .topbar {
+      border-bottom: 1px solid var(--border);
+      background: rgba(15, 17, 23, 0.92);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 18px;
+    }
+
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: block;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 14px;
+    }
+
+    .nav a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .nav a:hover,
+    .nav a[aria-current="page"] {
+      color: var(--text);
+    }
+
+    .hero {
+      padding: 64px 0 44px;
+      background:
+        radial-gradient(900px 420px at 80% -10%, rgba(108, 124, 255, 0.24), transparent 70%),
+        radial-gradient(700px 320px at 0% 20%, rgba(61, 220, 151, 0.08), transparent 70%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(108, 124, 255, 0.16);
+      border: 1px solid rgba(108, 124, 255, 0.35);
+      color: #b9c1ff;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      margin: 0 0 18px;
+      font-size: 40px;
+      line-height: 1.14;
+      letter-spacing: -0.02em;
+      max-width: 880px;
+    }
+
+    .lead {
+      margin: 0 0 24px;
+      color: var(--muted);
+      font-size: 18px;
+      max-width: 760px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 12px 18px;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      line-height: 1.2;
+    }
+
+    .btn:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: var(--accent-text);
+    }
+
+    .hero-note {
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    section {
+      padding: 52px 0;
+    }
+
+    section + section {
+      border-top: 1px solid var(--border);
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 28px;
+      line-height: 1.22;
+      letter-spacing: -0.01em;
+    }
+
+    h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+    }
+
+    .section-lead {
+      margin: 0 0 28px;
+      color: var(--muted);
+      max-width: 760px;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+    }
+
+    .card p {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .card .pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--badge-bg);
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    .pill.chatgpt {
+      background: rgba(16, 163, 127, 0.18);
+      color: #4fd1a9;
+    }
+
+    .pill.claude {
+      background: rgba(217, 119, 87, 0.2);
+      color: #e59a7e;
+    }
+
+    .pill.gemini {
+      background: rgba(66, 133, 244, 0.2);
+      color: #8fb8ff;
+    }
+
+    .pill.notion {
+      background: rgba(238, 241, 247, 0.12);
+      color: #eef1f7;
+    }
+
+    .steps {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 26px;
+    }
+
+    .steps ol {
+      margin: 0;
+      padding-left: 22px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .steps li {
+      margin-bottom: 12px;
+    }
+
+    .steps li:last-child {
+      margin-bottom: 0;
+    }
+
+    .steps li strong {
+      color: var(--text);
+    }
+
+    .code-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+
+    .code-card:last-child {
+      margin-bottom: 0;
+    }
+
+    .code-card p {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .code-card h3 {
+      margin-bottom: 12px;
+    }
+
+    pre {
+      margin: 0;
+      padding: 16px;
+      overflow-x: auto;
+      background: #0b0d13;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: #d7dcf5;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    p code,
+    li code {
+      padding: 1px 6px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: #c4b3ff;
+      font-size: 13px;
+    }
+
+    .note {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: rgba(108, 124, 255, 0.1);
+      border: 1px solid rgba(108, 124, 255, 0.3);
+      color: #c9d0ff;
+      font-size: 13px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      min-width: 640px;
+    }
+
+    th,
+    td {
+      padding: 13px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 13px;
+      letter-spacing: 0.02em;
+    }
+
+    td {
+      color: var(--muted);
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    td:first-child {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .yes {
+      color: var(--success);
+      font-weight: 600;
+    }
+
+    .partial {
+      color: var(--warning);
+      font-weight: 600;
+    }
+
+    .trust {
+      background: linear-gradient(135deg, rgba(108, 124, 255, 0.12), rgba(23, 26, 35, 0.6));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+    }
+
+    .trust h2 {
+      margin-bottom: 10px;
+    }
+
+    .trust p {
+      color: var(--muted);
+      margin: 0 0 18px;
+      max-width: 780px;
+    }
+
+    .trust-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 24px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      font-size: 15px;
+    }
+
+    .trust-list li {
+      padding-left: 24px;
+      position: relative;
+      color: var(--text);
+    }
+
+    .trust-list li::before {
+      content: "OK";
+      position: absolute;
+      left: 0;
+      top: 2px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--success);
+      letter-spacing: 0.04em;
+    }
+
+    .cta-box {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 28px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 30px;
+    }
+
+    .cta-box h2 {
+      font-size: 26px;
+    }
+
+    .cta-box p {
+      color: var(--muted);
+      margin: 0 0 18px;
+    }
+
+    .plan-links {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .plan-links .btn {
+      width: 100%;
+    }
+
+    .plan-links small {
+      display: block;
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 12px;
+      text-align: center;
+    }
+
+    .faq {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .faq-item h3 {
+      margin: 0 0 8px;
+      font-size: 16px;
+    }
+
+    .faq-item p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 26px 0 34px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-links a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: var(--text);
+    }
+
+    .disclaimer {
+      margin-top: 14px;
+      font-size: 12px;
+      color: #7b8498;
+    }
+
+    @media (max-width: 860px) {
+      .cta-box {
+        grid-template-columns: 1fr;
+      }
+
+      .card-grid {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        font-size: 32px;
+      }
+
+      .hero {
+        padding: 48px 0 36px;
+      }
+
+      section {
+        padding: 42px 0;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .wrap {
+        padding: 0 18px;
+      }
+
+      .nav a.nav-hide {
+        display: none;
+      }
+
+      .trust {
+        padding: 22px;
+      }
+
+      .trust-list,
+      .faq {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        font-size: 28px;
+      }
+
+      h2 {
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html" aria-label="ChatVault home">
+        <svg class="brand-mark" viewBox="0 0 64 64" role="img" aria-hidden="true">
+          <defs>
+            <linearGradient id="cv-grad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#7f8dff"></stop>
+              <stop offset="1" stop-color="#4f5ef0"></stop>
+            </linearGradient>
+          </defs>
+          <rect width="64" height="64" rx="16" fill="url(#cv-grad)"></rect>
+          <path d="M18 20h28a6 6 0 0 1 6 6v14a6 6 0 0 1-6 6H32l-9 7v-7h-5a6 6 0 0 1-6-6V26a6 6 0 0 1 6-6z" fill="#ffffff"></path>
+          <circle cx="32" cy="33" r="7" fill="#4f5ef0"></circle>
+          <circle cx="32" cy="31" r="3" fill="#ffffff"></circle>
+          <rect x="30.5" y="33" width="3" height="5" rx="1.5" fill="#ffffff"></rect>
+        </svg>
+        ChatVault
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="index.html#features">Features</a>
+        <a href="guide.html">Guide</a>
+        <a href="obsidian.html">Obsidian</a>
+        <a href="notion.html" aria-current="page">Notion</a>
+        <a href="index.html#pricing">Pricing</a>
+        <a href="privacy.html" class="nav-hide">Privacy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="top">
+      <div class="wrap">
+        <span class="eyebrow">Direct Notion sync - no middleman server</span>
+        <h1>Export ChatGPT, Claude, and Gemini Conversations to Notion (Direct &amp; Private)</h1>
+        <p class="lead">Send a ChatGPT, Claude or Gemini conversation straight from your browser to your own Notion database using your own Notion integration token. There is no ChatVault relay, no third-party cloud sync service and no chat upload to anyone else.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://chatvault.experilab.top/">Get ChatVault</a>
+          <a class="btn" href="#setup">See the setup steps</a>
+          <a class="btn" href="#comparison">Compare with manual paste</a>
+        </div>
+        <p class="hero-note">The only outbound request happens when you click sync, and it goes directly to <code>api.notion.com</code> with your token.</p>
+      </div>
+    </section>
+
+    <section id="why">
+      <div class="wrap">
+        <h2>Why use direct Notion sync instead of copy and paste</h2>
+        <p class="section-lead">Notion is a good home for AI research, specs and snippets. Pasting chats by hand loses structure and puts every conversation in the wrong place. Direct sync turns the open conversation into a structured Notion page.</p>
+        <div class="card-grid">
+          <article class="card">
+            <span class="pill notion">Structured pages</span>
+            <h3>Headings, code and lists become blocks</h3>
+            <p>Each user and assistant turn becomes a heading with the message content converted into native Notion blocks, including code blocks with language labels, quotes, lists and dividers.</p>
+          </article>
+          <article class="card">
+            <span class="pill notion">Your database</span>
+            <h3>Any Notion database works</h3>
+            <p>ChatVault reads your database schema and fills only the properties that exist: the title property, plus optional Source, URL, Hash, Exported and ChatVault ID fields when your database has them.</p>
+          </article>
+          <article class="card">
+            <span class="pill notion">Update in place</span>
+            <h3>Re-syncing updates the same page</h3>
+            <p>If the database has a rich_text property named ChatVault ID, ChatVault looks up the existing page and refreshes its content instead of creating a duplicate.</p>
+          </article>
+          <article class="card">
+            <span class="pill notion">No middleman</span>
+            <h3>Browser to Notion API, nothing between</h3>
+            <p>Your token stays in <code>chrome.storage.local</code> on this device. The extension talks only to <code>https://api.notion.com/v1/...</code> when you click sync. No ChatVault server ever sees the token or the chat.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="setup">
+      <div class="wrap">
+        <h2>Step-by-step: connect ChatVault directly to your Notion workspace</h2>
+        <p class="section-lead">You create a Notion integration, share one database with it, then paste the token and database ID into the ChatVault popup. This is a direct client-to-API connection.</p>
+        <div class="steps">
+          <ol>
+            <li><strong>Create a Notion database for AI chats.</strong> In Notion, create a new database (or pick an existing one) with a title property. Optional properties: rich_text <code>ChatVault ID</code>, rich_text <code>Source</code>, rich_text <code>Hash</code>, url <code>URL</code> and date <code>Exported</code>.</li>
+            <li><strong>Create a Notion integration.</strong> Go to <code>notion.so/my-integrations</code>, click <strong>New integration</strong>, give it a name such as ChatVault, select your workspace and choose the internal integration type. Copy the integration secret.</li>
+            <li><strong>Share the database with the integration.</strong> Open the database in Notion, click the <strong>...</strong> menu, choose <strong>Connections</strong> (or <strong>Add connections</strong>) and select your integration. Without this step the API returns a not found error.</li>
+            <li><strong>Copy the database ID.</strong> Open the database as a full page and copy the 32-character ID from the URL, the part between the workspace name and the query string. Hyphens in the UUID are fine.</li>
+            <li><strong>Install ChatVault and open a conversation.</strong> Add the extension in Chrome, then open a chat on <code>chatgpt.com/c/...</code>, <code>claude.ai/chat/...</code> or <code>gemini.google.com/app/...</code>.</li>
+            <li><strong>Open the Notion section in the popup.</strong> Expand the collapsible Notion section, paste your integration token into the password field and your database ID into the database field.</li>
+            <li><strong>Click Save Notion settings.</strong> ChatVault stores the token and database ID in <code>chrome.storage.local</code> on this device and never returns the token in responses.</li>
+            <li><strong>Click Enable Notion &amp; Sync current chat.</strong> Chrome asks for permission to call <code>https://api.notion.com/*</code>. After you allow it, ChatVault saves the conversation locally and creates or updates the Notion page directly from your browser.</li>
+          </ol>
+          <div class="note">Tip: keep the Notion section closed when you are not using it. The optional host permission for <code>api.notion.com</code> is only requested when you click the sync button, so the extension cannot call Notion before you grant it.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="comparison">
+      <div class="wrap">
+        <h2>Manual paste vs ChatVault direct Notion sync</h2>
+        <p class="section-lead">Both options get a conversation into Notion. The difference is how much structure survives and where your chat content travels.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Step or property</th>
+                <th>Manual copy and paste</th>
+                <th>ChatVault direct sync</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Who sees the chat</td>
+                <td>You copy it by hand and paste it into Notion</td>
+                <td><span class="yes">Your browser calls your own Notion workspace directly</span></td>
+              </tr>
+              <tr>
+                <td>Middleman server</td>
+                <td><span class="yes">None</span></td>
+                <td><span class="yes">None: no ChatVault relay or cloud worker</span></td>
+              </tr>
+              <tr>
+                <td>Long conversations</td>
+                <td><span class="partial">Selection and clipboard limits; easy to miss turns</span></td>
+                <td><span class="yes">All parsed messages in document order</span></td>
+              </tr>
+              <tr>
+                <td>Code blocks and lists</td>
+                <td><span class="partial">Formatting often flattens or loses language labels</span></td>
+                <td><span class="yes">Native Notion code, list, quote and heading blocks</span></td>
+              </tr>
+              <tr>
+                <td>Page properties</td>
+                <td><span class="partial">Manual title and metadata entry</span></td>
+                <td><span class="yes">Auto-filled when your database has matching properties</span></td>
+              </tr>
+              <tr>
+                <td>Re-sync after edits</td>
+                <td><span class="partial">Paste and replace by hand</span></td>
+                <td><span class="yes">Updates the existing page via ChatVault ID</span></td>
+              </tr>
+              <tr>
+                <td>Works without Notion</td>
+                <td>Not applicable</td>
+                <td><span class="yes">Markdown, JSON and local vault always work offline</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="platforms">
+      <div class="wrap">
+        <h2>One Notion workflow for ChatGPT, Claude and Gemini</h2>
+        <p class="section-lead">The popup normalizes each platform into the same message structure before building Notion blocks.</p>
+        <div class="card-grid">
+          <article class="card">
+            <span class="pill chatgpt">ChatGPT</span>
+            <h3>ChatGPT to Notion</h3>
+            <p>Open a ChatGPT thread, expand the Notion section and click sync. User and assistant turns, tables, code fences and blockquotes become Notion content.</p>
+          </article>
+          <article class="card">
+            <span class="pill claude">Claude</span>
+            <h3>Claude to Notion</h3>
+            <p>Open a Claude chat and sync it the same way. Claude code blocks keep their language labels, and lists and bold text convert into Notion blocks.</p>
+          </article>
+          <article class="card">
+            <span class="pill gemini">Gemini</span>
+            <h3>Gemini to Notion</h3>
+            <p>Open a Gemini conversation and sync it directly. User queries and model responses arrive in order, with headings, lists and code fences intact.</p>
+          </article>
+          <article class="card">
+            <span class="pill notion">Optional by design</span>
+            <h3>Notion stays opt-in</h3>
+            <p>The Notion API permission is optional and only requested when you click the sync button. You can keep using Markdown, Obsidian export and the local vault without ever connecting Notion.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="privacy">
+      <div class="wrap">
+        <div class="trust">
+          <h2>Direct connection, no third-party cloud relay</h2>
+          <p>ChatVault has no backend and no analytics. The token you paste into the popup is stored only in <code>chrome.storage.local</code> on this device and is sent only to <code>api.notion.com</code> when you click sync, so the request goes straight from your browser to your own Notion workspace.</p>
+          <ul class="trust-list">
+            <li>No ChatVault server, no telemetry and no remote code</li>
+            <li>Token stored locally and never returned by the extension</li>
+            <li>Optional host permission for <code>api.notion.com</code> requested on click</li>
+            <li>Manual copy and paste still works if you prefer not to connect Notion</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="wrap">
+        <h2>Notion sync FAQ</h2>
+        <div class="faq">
+          <article class="faq-item">
+            <h3>Does ChatVault use a middleman server to reach Notion?</h3>
+            <p>No. The extension calls the Notion API directly from your browser at <code>https://api.notion.com/v1/...</code> using your own integration token. There is no ChatVault server or third-party cloud relay in between.</p>
+          </article>
+          <article class="faq-item">
+            <h3>Where is my Notion token stored?</h3>
+            <p>The token is stored in <code>chrome.storage.local</code> on this device as part of the Notion settings. It is only sent to <code>api.notion.com</code> when you click sync, and the extension never returns it in API responses.</p>
+          </article>
+          <article class="faq-item">
+            <h3>Why does Notion say the database was not found?</h3>
+            <p>The integration needs access to the database. Open the database in Notion, use the <strong>...</strong> menu, choose <strong>Connections</strong> (or <strong>Add connections</strong>) and add your integration. Then retry the sync with the database ID from the database URL.</p>
+          </article>
+          <article class="faq-item">
+            <h3>Will syncing the same chat create duplicate pages?</h3>
+            <p>If your database has a rich_text property named ChatVault ID, ChatVault looks up the existing page and updates it in place. Without that property, each sync creates a new page.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="cta">
+      <div class="wrap">
+        <div class="cta-box">
+          <div>
+            <h2>Send your next AI conversation straight to Notion</h2>
+            <p>Install ChatVault, connect your own Notion integration token and database ID, and sync ChatGPT, Claude or Gemini conversations directly from your browser. The Free plan includes 10 exports per day and 10 saved conversations. Pro removes the limits and adds daily auto-backup.</p>
+            <div class="cta-row">
+              <a class="btn btn-primary" href="https://chatvault.experilab.top/">Back to ChatVault home</a>
+              <a class="btn" href="guide.html">Read the export guide</a>
+              <a class="btn" href="obsidian.html">Obsidian workflow</a>
+              <a class="btn" href="privacy.html">Privacy policy</a>
+            </div>
+          </div>
+          <div class="plan-links" aria-label="Pro plans">
+            <a class="btn btn-primary" href="https://www.creem.io/product/prod_6fp8NOfHZjjB8tBUZhPBda" data-checkout-url="https://www.creem.io/product/prod_6fp8NOfHZjjB8tBUZhPBda" target="_blank" rel="noopener">Get Pro Monthly - $4.99 / month</a>
+            <a class="btn btn-primary" href="https://www.creem.io/product/prod_4eTX45V91BNGP8kNvIgTCt" data-checkout-url="https://www.creem.io/product/prod_4eTX45V91BNGP8kNvIgTCt" target="_blank" rel="noopener">Get Pro Yearly - $39 / year</a>
+            <a class="btn btn-primary" href="https://www.creem.io/product/prod_2hiP8rvHIptctTAW27l4Mf" data-checkout-url="https://www.creem.io/product/prod_2hiP8rvHIptctTAW27l4Mf" target="_blank" rel="noopener">Get Pro Lifetime - $59 one time</a>
+            <small>Payments are handled by Creem as merchant of record.</small>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-inner">
+        <span>ChatVault - Local-first AI chat backup for Chrome</span>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="guide.html">Export Guide</a>
+          <a href="obsidian.html">Obsidian Workflow</a>
+          <a href="notion.html">Notion Workflow</a>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="mailto:experiwarrior@gmail.com">experiwarrior@gmail.com</a>
+        </div>
+      </div>
+      <p class="disclaimer">ChatVault is an independent tool and is not affiliated with OpenAI, Anthropic, Google, Obsidian or Notion. ChatGPT, Claude, Gemini, Obsidian and Notion are trademarks of their respective owners.</p>
+    </div>
+  </footer>
+</body>
+</html>

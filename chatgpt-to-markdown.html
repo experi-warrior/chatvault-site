@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ChatGPT to Markdown: Export Clean .md Files in One Click (Local &amp; Private)</title>
+  <meta name="description" content="Convert ChatGPT conversations to clean Markdown in one click. ChatVault keeps code blocks, tables, headings and links intact for Obsidian, Notion and local notes. No cloud upload.">
+  <meta name="theme-color" content="#0f1117">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://chatvault.experilab.top/chatgpt-to-markdown.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="ChatVault">
+  <meta property="og:url" content="https://chatvault.experilab.top/chatgpt-to-markdown.html">
+  <meta property="og:title" content="ChatGPT to Markdown: Export Clean .md Files in One Click (Local &amp; Private)">
+  <meta property="og:description" content="Export ChatGPT conversations to Markdown with code fence languages, tables, headings and links preserved. Local-first, zero cloud upload, Obsidian and Notion ready.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="ChatGPT to Markdown: One-Click .md Export">
+  <meta name="twitter:description" content="Save ChatGPT chats as clean Markdown files for Obsidian, Notion or any editor without uploading your conversation.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%236c7cff'/%3E%3Cpath d='M18 20h28a6 6 0 0 1 6 6v14a6 6 0 0 1-6 6H32l-9 7v-7h-5a6 6 0 0 1-6-6V26a6 6 0 0 1 6-6z' fill='%23ffffff'/%3E%3Ccircle cx='32' cy='33' r='7' fill='%236c7cff'/%3E%3Ccircle cx='32' cy='31' r='3' fill='%23ffffff'/%3E%3Crect x='30.5' y='33' width='3' height='5' rx='1.5' fill='%23ffffff'/%3E%3C/svg%3E">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "ChatGPT to Markdown: Export Clean .md Files in One Click (Local & Private)",
+    "description": "Convert ChatGPT conversations to clean Markdown in one click. ChatVault preserves code blocks, tables, headings and links for Obsidian, Notion and local notes, with zero cloud upload.",
+    "url": "https://chatvault.experilab.top/chatgpt-to-markdown.html",
+    "mainEntityOfPage": "https://chatvault.experilab.top/chatgpt-to-markdown.html",
+    "author": {
+      "@type": "Organization",
+      "name": "ChatVault"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "ChatVault",
+      "email": "experiwarrior@gmail.com"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How do I convert a ChatGPT conversation to Markdown?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Open the conversation at chatgpt.com/c/..., click the ChatVault icon in Chrome, then click Export to Obsidian (.md) to download a Markdown file or Copy Markdown to paste it into any editor."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does ChatVault upload my ChatGPT conversations to a server?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. ChatVault is local-first: parsing and Markdown conversion run inside your browser, there is no ChatVault server and no analytics, and chat content stays on your computer. The only optional outbound request is to your own Notion workspace when you configure a token and click sync."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does the exported Markdown work with Obsidian and Notion?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Each file includes YAML frontmatter, role headings, code fences with language labels, tables and links, so it works in Obsidian, Notion and any Markdown editor. Direct Notion sync is optional and uses your own integration token."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is ChatVault free to use?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. The Free plan includes 10 exports per day and 10 saved conversations. Pro is $4.99 per month, $39 per year or $59 lifetime for unlimited exports, unlimited local vault space and daily auto-backup. Payments are handled by Creem as merchant of record."
+        }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --surface: #171a23;
+      --surface-2: #1f2330;
+      --border: #2b3040;
+      --text: #eef1f7;
+      --muted: #9aa3b5;
+      --accent: #6c7cff;
+      --accent-hover: #7f8dff;
+      --accent-text: #ffffff;
+      --success: #3ddc97;
+      --warning: #ffb454;
+      --badge-bg: #252a3a;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+
+    a {
+      color: var(--accent);
+    }
+
+    a:hover {
+      color: var(--accent-hover);
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .topbar {
+      border-bottom: 1px solid var(--border);
+      background: rgba(15, 17, 23, 0.92);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 18px;
+    }
+
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: block;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 14px;
+    }
+
+    .nav a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .nav a:hover,
+    .nav a[aria-current="page"] {
+      color: var(--text);
+    }
+
+    .hero {
+      padding: 64px 0 44px;
+      background:
+        radial-gradient(900px 420px at 80% -10%, rgba(108, 124, 255, 0.24), transparent 70%),
+        radial-gradient(700px 320px at 0% 20%, rgba(61, 220, 151, 0.08), transparent 70%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(108, 124, 255, 0.16);
+      border: 1px solid rgba(108, 124, 255, 0.35);
+      color: #b9c1ff;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      margin: 0 0 18px;
+      font-size: 40px;
+      line-height: 1.14;
+      letter-spacing: -0.02em;
+      max-width: 880px;
+    }
+
+    .lead {
+      margin: 0 0 24px;
+      color: var(--muted);
+      font-size: 18px;
+      max-width: 760px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 12px 18px;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      line-height: 1.2;
+    }
+
+    .btn:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: var(--accent-text);
+    }
+
+    .hero-note {
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    section {
+      padding: 52px 0;
+    }
+
+    section + section {
+      border-top: 1px solid var(--border);
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 28px;
+      line-height: 1.22;
+      letter-spacing: -0.01em;
+    }
+
+    h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+    }
+
+    .section-lead {
+      margin: 0 0 28px;
+      color: var(--muted);
+      max-width: 760px;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+    }
+
+    .card p {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .card .pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--badge-bg);
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    .pill.chatgpt {
+      background: rgba(16, 163, 127, 0.18);
+      color: #4fd1a9;
+    }
+
+    .pill.claude {
+      background: rgba(217, 119, 87, 0.2);
+      color: #e59a7e;
+    }
+
+    .pill.gemini {
+      background: rgba(66, 133, 244, 0.2);
+      color: #8fb8ff;
+    }
+
+    .pill.markdown {
+      background: rgba(124, 92, 255, 0.22);
+      color: #c4b3ff;
+    }
+
+    .steps {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 26px;
+    }
+
+    .steps ol {
+      margin: 0;
+      padding-left: 22px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .steps li {
+      margin-bottom: 12px;
+    }
+
+    .steps li:last-child {
+      margin-bottom: 0;
+    }
+
+    .steps li strong {
+      color: var(--text);
+    }
+
+    .code-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+
+    .code-card:last-child {
+      margin-bottom: 0;
+    }
+
+    .code-card p {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .code-card h3 {
+      margin-bottom: 12px;
+    }
+
+    pre {
+      margin: 0;
+      padding: 16px;
+      overflow-x: auto;
+      background: #0b0d13;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: #d7dcf5;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    p code,
+    li code,
+    td code {
+      padding: 1px 6px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: #c4b3ff;
+      font-size: 13px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      min-width: 640px;
+    }
+
+    th,
+    td {
+      text-align: left;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      color: var(--text);
+      font-weight: 700;
+      background: var(--surface-2);
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    td {
+      color: var(--muted);
+    }
+
+    .yes {
+      color: var(--success);
+      font-weight: 600;
+    }
+
+    .partial {
+      color: var(--warning);
+      font-weight: 600;
+    }
+
+    .note {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: rgba(108, 124, 255, 0.1);
+      border: 1px solid rgba(108, 124, 255, 0.3);
+      color: #c9d0ff;
+      font-size: 13px;
+    }
+
+    .trust {
+      background: linear-gradient(135deg, rgba(108, 124, 255, 0.12), rgba(23, 26, 35, 0.6));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+    }
+
+    .trust h2 {
+      margin-bottom: 10px;
+    }
+
+    .trust p {
+      color: var(--muted);
+      margin: 0 0 18px;
+      max-width: 780px;
+    }
+
+    .trust-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 24px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      font-size: 15px;
+    }
+
+    .trust-list li {
+      padding-left: 24px;
+      position: relative;
+      color: var(--text);
+    }
+
+    .trust-list li::before {
+      content: "OK";
+      position: absolute;
+      left: 0;
+      top: 2px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--success);
+      letter-spacing: 0.04em;
+    }
+
+    .cta-box {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 28px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 30px;
+    }
+
+    .cta-box h2 {
+      font-size: 26px;
+    }
+
+    .cta-box p {
+      color: var(--muted);
+      margin: 0 0 18px;
+    }
+
+    .plan-links {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .plan-links .btn {
+      width: 100%;
+    }
+
+    .plan-links small {
+      display: block;
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 12px;
+      text-align: center;
+    }
+
+    .faq {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .faq-item h3 {
+      margin: 0 0 8px;
+      font-size: 16px;
+    }
+
+    .faq-item p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 26px 0 34px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-links a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: var(--text);
+    }
+
+    .disclaimer {
+      margin-top: 14px;
+      font-size: 12px;
+      color: #7b8498;
+    }
+
+    @media (max-width: 860px) {
+      .cta-box {
+        grid-template-columns: 1fr;
+      }
+
+      .card-grid {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        font-size: 32px;
+      }
+
+      .hero {
+        padding: 48px 0 36px;
+      }
+
+      section {
+        padding: 42px 0;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .wrap {
+        padding: 0 18px;
+      }
+
+      .nav a.nav-hide {
+        display: none;
+      }
+
+      .trust {
+        padding: 22px;
+      }
+
+      .trust-list,
+      .faq {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        font-size: 28px;
+      }
+
+      h2 {
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html" aria-label="ChatVault home">
+        <svg class="brand-mark" viewBox="0 0 64 64" role="img" aria-hidden="true">
+          <defs>
+            <linearGradient id="cv-grad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#7f8dff"></stop>
+              <stop offset="1" stop-color="#4f5ef0"></stop>
+            </linearGradient>
+          </defs>
+          <rect width="64" height="64" rx="16" fill="url(#cv-grad)"></rect>
+          <path d="M18 20h28a6 6 0 0 1 6 6v14a6 6 0 0 1-6 6H32l-9 7v-7h-5a6 6 0 0 1-6-6V26a6 6 0 0 1 6-6z" fill="#ffffff"></path>
+          <circle cx="32" cy="33" r="7" fill="#4f5ef0"></circle>
+          <circle cx="32" cy="31" r="3" fill="#ffffff"></circle>
+          <rect x="30.5" y="33" width="3" height="5" rx="1.5" fill="#ffffff"></rect>
+        </svg>
+        ChatVault
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="index.html#features">Features</a>
+        <a href="guide.html">Guide</a>
+        <a href="chatgpt-to-markdown.html" aria-current="page">ChatGPT to Markdown</a>
+        <a href="obsidian.html">Obsidian</a>
+        <a href="notion.html">Notion</a>
+        <a href="index.html#pricing">Pricing</a>
+        <a href="privacy.html" class="nav-hide">Privacy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="top">
+      <div class="wrap">
+        <span class="eyebrow">ChatGPT to Markdown - one click, local and private</span>
+        <h1>ChatGPT to Markdown: Export Clean .md Files in One Click (Local &amp; Private)</h1>
+        <p class="lead">Turn any ChatGPT conversation into a single, readable Markdown file with role headings, fenced code blocks, GFM tables, links and YAML frontmatter. ChatVault converts the chat on screen inside your browser, so nothing is uploaded to a server and the file is ready for Obsidian, Notion or any text editor.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://chatvault.experilab.top/">Get ChatVault</a>
+          <a class="btn" href="#how-to">See the 5-step export</a>
+          <a class="btn" href="#example">Preview the Markdown</a>
+        </div>
+        <p class="hero-note">Parsing runs in your browser. No ChatVault server, no analytics, zero chat uploads.</p>
+      </div>
+    </section>
+
+    <section id="why">
+      <div class="wrap">
+        <h2>Why copy-paste breaks ChatGPT answers</h2>
+        <p class="section-lead">Selecting a chat and pasting it into a notes app looks fine at first, then the details fall apart. Code blocks lose their language, tables collapse into unreadable prose, and you spend more time fixing formatting than reading the answer.</p>
+        <div class="card-grid">
+          <article class="card">
+            <span class="pill markdown">Code blocks</span>
+            <h3>Fences and language labels vanish</h3>
+            <p>ChatGPT renders code in styled blocks, not literal triple backticks. Copy-paste often drops the fence and the language name, so <code>python</code>, <code>bash</code> or <code>json</code> highlighting disappears and indentation gets mixed with UI text.</p>
+          </article>
+          <article class="card">
+            <span class="pill markdown">Tables</span>
+            <h3>GFM pipe tables turn into plain text</h3>
+            <p>Tables rendered in the chat UI are lost when copied as rich text or flattened into unrelated lines. The column alignment and header row no longer parse as a Markdown table in Obsidian, GitHub or Notion.</p>
+          </article>
+          <article class="card">
+            <span class="pill markdown">Headings and structure</span>
+            <h3>Headers, quotes and lists merge together</h3>
+            <p>Manual selection can include sidebar labels, buttons and timestamps, and turn headings into bold lines or blockquotes into plain paragraphs. Long threads also hit selection and clipboard limits.</p>
+          </article>
+          <article class="card">
+            <span class="pill markdown">Role order</span>
+            <h3>You and ChatGPT blur together</h3>
+            <p>After paste, it is hard to tell which paragraph was your prompt and which was the answer. Role headings and message order keep the reasoning trail readable when you revisit the thread later.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="comparison">
+      <div class="wrap">
+        <h2>Copy-paste vs built-in data export vs ChatVault</h2>
+        <p class="section-lead">ChatGPT has an account-wide data export, but there is no built-in one-click Markdown file for the single conversation on screen. Here is how the options compare for turning ChatGPT into Markdown.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>What you need</th>
+                <th>Manual copy-paste</th>
+                <th>ChatGPT account export</th>
+                <th>ChatVault for ChatGPT</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Scope</td>
+                <td>Whatever you can select on screen</td>
+                <td>Whole account archive by email</td>
+                <td><span class="yes">One conversation on screen</span></td>
+              </tr>
+              <tr>
+                <td>Code fences and language labels</td>
+                <td><span class="partial">Often lost or mangled</span></td>
+                <td><span class="partial">Raw HTML or JSON, needs conversion</span></td>
+                <td><span class="yes">Fenced blocks with language names</span></td>
+              </tr>
+              <tr>
+                <td>Tables, quotes and lists</td>
+                <td><span class="partial">Formatting flattens</span></td>
+                <td><span class="partial">Not Markdown by default</span></td>
+                <td><span class="yes">GFM tables, quotes, nested lists</span></td>
+              </tr>
+              <tr>
+                <td>File output</td>
+                <td>No file, just clipboard text</td>
+                <td>Zip of many files, not one note</td>
+                <td><span class="yes">One clean .md file or clipboard copy</span></td>
+              </tr>
+              <tr>
+                <td>Where the chat is processed</td>
+                <td>On your computer</td>
+                <td>OpenAI prepares the archive</td>
+                <td><span class="yes">In your browser, no ChatVault server</span></td>
+              </tr>
+              <tr>
+                <td>Obsidian and Notion ready</td>
+                <td><span class="partial">Manual cleanup</span></td>
+                <td><span class="partial">Manual conversion</span></td>
+                <td><span class="yes">YAML frontmatter and Markdown body</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="how-to">
+      <div class="wrap">
+        <h2>How to convert ChatGPT to Markdown in one click</h2>
+        <p class="section-lead">The whole export happens on your computer. The same flow works on Claude and Gemini conversations too.</p>
+        <div class="steps">
+          <ol>
+            <li><strong>Install ChatVault in Chrome.</strong> Add the extension from the Chrome Web Store, or load the unpacked build locally while testing.</li>
+            <li><strong>Open the ChatGPT conversation you want to keep.</strong> It must be a conversation page such as <code>chatgpt.com/c/...</code>. The extension detects the platform, title and message count automatically.</li>
+            <li><strong>Click the ChatVault icon.</strong> The popup shows the ChatGPT badge, a short preview of your first message and how many messages and turns were found.</li>
+            <li><strong>Click Export to Obsidian (.md).</strong> ChatVault downloads a single Markdown file named after the conversation title. Use <strong>Copy Markdown</strong> instead if you want to paste directly into an editor.</li>
+            <li><strong>Optional: Save to Vault.</strong> Keep a local backup inside the extension. Unchanged chats are skipped on re-save, edited chats update in place, and saved chats can be exported later as a JSON backup or combined Markdown bundle.</li>
+          </ol>
+          <div class="note">Chat content never leaves your browser during export. ChatVault has no backend and no analytics; files go straight to your Downloads folder.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="example">
+      <div class="wrap">
+        <h2>What the exported ChatGPT Markdown looks like</h2>
+        <p class="section-lead">Every file starts with YAML frontmatter, followed by the conversation title and one heading per message. Headings, bold text, lists, blockquotes, links and fenced code blocks are preserved.</p>
+
+        <article class="code-card">
+          <h3>YAML frontmatter</h3>
+          <p>The tags flow list works with Obsidian's tag pane and Notion imports. The hash changes when the conversation content changes, so you can spot updated exports.</p>
+          <pre><code>---
+source: "chatgpt"
+title: "How to pickle cucumbers"
+url: "https://chatgpt.com/c/1234abcd"
+exported_at: "2026-12-28T09:30:00.000Z"
+message_count: 4
+tags: ["chatvault", "chatgpt"]
+hash: "4f1c2a9b7d0e3c11"
+conversation_id: "1234abcd"
+model: "gpt-4o"
+---</code></pre>
+        </article>
+
+        <article class="code-card">
+          <h3>Markdown body</h3>
+          <p>Code fences keep their language label, tables stay GFM pipe tables and blockquotes remain quoted. Message timestamps appear only when the source page exposes them.</p>
+          <pre><code># How to pickle cucumbers
+
+## User
+
+Give me a quick refrigerator pickle recipe and a Python script to scale it.
+
+## Assistant
+
+Here is a simple ratio to start with:
+
+- 1 cup water
+- 1 cup vinegar
+- 1 tablespoon salt
+
+```python
+def scale(ratio, batches):
+    return {key: value * batches for key, value in ratio.items()}
+```
+
+| Ingredient | Amount |
+| --- | --- |
+| Water | 1 cup |
+| Vinegar | 1 cup |
+
+&gt; Adjust salt to taste and rest for 24 hours.</code></pre>
+        </article>
+      </div>
+    </section>
+
+    <section id="compatibility">
+      <div class="wrap">
+        <h2>Works with Obsidian, Notion and any Markdown editor</h2>
+        <p class="section-lead">The exported file is standard Markdown, so you can move it into the tool you already use for notes.</p>
+        <div class="card-grid">
+          <article class="card">
+            <span class="pill markdown">Obsidian</span>
+            <h3>Drop the .md file into your vault</h3>
+            <p>Obsidian indexes the file immediately and reads the YAML frontmatter as note properties. Tags, code fences, wikilink-ready notes and search all work with the rest of your vault. See the <a href="obsidian.html">Obsidian workflow</a> for the full walkthrough.</p>
+          </article>
+          <article class="card">
+            <span class="pill markdown">Notion</span>
+            <h3>Paste, import or sync directly</h3>
+            <p>Paste the Markdown into a Notion page, import it as a file, or connect your own Notion integration token and database ID to sync ChatGPT, Claude and Gemini chats straight from the popup. Read the <a href="notion.html">Notion workflow</a> for details.</p>
+          </article>
+          <article class="card">
+            <span class="pill chatgpt">ChatGPT</span>
+            <h3>ChatGPT conversations</h3>
+            <p>Open a ChatGPT thread, click the extension icon and export or copy the Markdown. User and assistant turns keep their order, with headings, code blocks, tables and links intact.</p>
+          </article>
+          <article class="card">
+            <span class="pill claude">Also supported</span>
+            <h3>Claude and Gemini chats use the same flow</h3>
+            <p>Open a conversation on <code>claude.ai/chat/...</code> or <code>gemini.google.com/app/...</code> and export it the same way. Read the <a href="guide.html">export guide</a> for platform-specific notes.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="privacy">
+      <div class="wrap">
+        <div class="trust">
+          <h2>Local-first by design: zero cloud upload</h2>
+          <p>ChatVault has no backend and no analytics. Parsing, Markdown conversion and optional local vault storage run inside your browser, and exported files go directly to your computer. You never paste a conversation into a third-party converter.</p>
+          <ul class="trust-list">
+            <li>No ChatVault server, no telemetry and no remote code</li>
+            <li>ChatGPT, Claude and Gemini chats stay in your browser</li>
+            <li>Saved chats live in <code>chrome.storage.local</code> on this device</li>
+            <li>Only optional outbound call: your own Notion API when you click sync</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="wrap">
+        <h2>ChatGPT to Markdown FAQ</h2>
+        <div class="faq">
+          <article class="faq-item">
+            <h3>How do I convert a ChatGPT conversation to Markdown?</h3>
+            <p>Open the conversation at <code>chatgpt.com/c/...</code>, click the ChatVault icon in Chrome, then click <strong>Export to Obsidian (.md)</strong> to download a Markdown file or <strong>Copy Markdown</strong> to paste it into any editor.</p>
+          </article>
+          <article class="faq-item">
+            <h3>Does ChatVault upload my ChatGPT conversations to a server?</h3>
+            <p>No. ChatVault is local-first: parsing and Markdown conversion run inside your browser, there is no ChatVault server and no analytics, and chat content stays on your computer. The only optional outbound request is to your own Notion workspace when you configure a token and click sync.</p>
+          </article>
+          <article class="faq-item">
+            <h3>Does the exported Markdown work with Obsidian and Notion?</h3>
+            <p>Yes. Each file includes YAML frontmatter, role headings, code fences with language labels, tables and links, so it works in Obsidian, Notion and any Markdown editor. Direct Notion sync is optional and uses your own integration token.</p>
+          </article>
+          <article class="faq-item">
+            <h3>Is ChatVault free to use?</h3>
+            <p>Yes. The Free plan includes 10 exports per day and 10 saved conversations. Pro is $4.99 per month, $39 per year or $59 lifetime for unlimited exports, unlimited local vault space and daily auto-backup. Payments are handled by Creem as merchant of record.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="cta">
+      <div class="wrap">
+        <div class="cta-box">
+          <div>
+            <h2>Turn your next ChatGPT thread into a clean Markdown note</h2>
+            <p>Install ChatVault, open a ChatGPT, Claude or Gemini conversation, and export it as Markdown for Obsidian, a local vault or your own Notion database. The Free plan includes 10 exports per day and 10 saved conversations. Pro removes the limits and adds daily auto-backup.</p>
+            <div class="cta-row">
+              <a class="btn btn-primary" href="https://chatvault.experilab.top/">Back to ChatVault home</a>
+              <a class="btn" href="guide.html">Read the export guide</a>
+              <a class="btn" href="obsidian.html">Obsidian workflow</a>
+              <a class="btn" href="notion.html">Notion workflow</a>
+              <a class="btn" href="privacy.html">Privacy policy</a>
+            </div>
+          </div>
+          <div class="plan-links" aria-label="Pro plans">
+            <a class="btn btn-primary" href="https://www.creem.io/product/prod_6fp8NOfHZjjB8tBUZhPBda" data-checkout-url="https://www.creem.io/product/prod_6fp8NOfHZjjB8tBUZhPBda" target="_blank" rel="noopener">Get Pro Monthly - $4.99 / month</a>
+            <a class="btn btn-primary" href="https://www.creem.io/product/prod_4eTX45V91BNGP8kNvIgTCt" data-checkout-url="https://www.creem.io/product/prod_4eTX45V91BNGP8kNvIgTCt" target="_blank" rel="noopener">Get Pro Yearly - $39 / year</a>
+            <a class="btn btn-primary" href="https://www.creem.io/product/prod_2hiP8rvHIptctTAW27l4Mf" data-checkout-url="https://www.creem.io/product/prod_2hiP8rvHIptctTAW27l4Mf" target="_blank" rel="noopener">Get Pro Lifetime - $59 one time</a>
+            <small>Payments are handled by Creem as merchant of record.</small>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-inner">
+        <span>ChatVault - Local-first AI chat backup for Chrome</span>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="guide.html">Export Guide</a>
+          <a href="chatgpt-to-markdown.html">ChatGPT to Markdown</a>
+          <a href="obsidian.html">Obsidian Workflow</a>
+          <a href="notion.html">Notion Workflow</a>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="mailto:experiwarrior@gmail.com">experiwarrior@gmail.com</a>
+        </div>
+      </div>
+      <p class="disclaimer">ChatVault is an independent tool and is not affiliated with OpenAI, Anthropic, Google, Obsidian or Notion. ChatGPT, Claude, Gemini, Obsidian and Notion are trademarks of their respective owners.</p>
+    </div>
+  </footer>
+</body>
+</html>

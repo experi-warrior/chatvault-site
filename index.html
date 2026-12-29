@@ -281,6 +281,29 @@
       stroke-dasharray: 4 7;
     }
 
+    .route {
+      fill: none;
+      stroke: #10b981;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-dasharray: 12 1000;
+      stroke-dashoffset: 1000;
+      filter: drop-shadow(0 0 4px #10b981);
+      animation: routepulse-out 4.5s ease-in-out infinite;
+    }
+
+    .route-in { animation-name: routepulse-in; }
+
+    @keyframes routepulse-in {
+      0%, 26%, 54%, 100% { stroke-dashoffset: 1000; opacity: 0; }
+      32%, 49% { stroke-dashoffset: 0; opacity: 1; }
+    }
+
+    @keyframes routepulse-out {
+      0%, 48%, 94%, 100% { stroke-dashoffset: 1000; opacity: 0; }
+      57%, 86% { stroke-dashoffset: 0; opacity: 1; }
+    }
+
     .travel {
       fill: var(--accent);
       filter: drop-shadow(0 0 5px #10b981);
@@ -384,10 +407,19 @@
     }
 
     .bubble.reply {
-      margin-left: auto;
+      margin-right: auto;
       border-color: #174b3d;
-      border-radius: 8px 8px 2px 8px;
+      border-radius: 8px 8px 8px 2px;
       background: #11251f;
+    }
+
+    .bubble.user { margin-left: auto; border-radius: 8px 8px 2px 8px; }
+
+    .bubble.save-pulse { animation: savepulse 4.5s ease-in-out infinite; }
+
+    @keyframes savepulse {
+      0%, 31%, 100% { border-color: #30343a; box-shadow: 0 0 0 rgba(16, 185, 129, 0); }
+      8%, 23% { border-color: #34d399; box-shadow: 0 0 13px rgba(16, 185, 129, 0.32); }
     }
 
     .typing {
@@ -436,7 +468,7 @@
       border-radius: 27px;
       background: radial-gradient(circle at 50% 35%, #193c31, #121916 72%);
       box-shadow: 0 0 0 9px #0d0e10, 0 0 42px rgba(16, 185, 129, 0.09);
-      animation: hubglow 3.8s ease-in-out infinite;
+      animation: hubglow 4.5s ease-in-out infinite;
     }
 
     .hub svg {
@@ -452,7 +484,8 @@
     }
 
     @keyframes hubglow {
-      50% { border-color: #36bd8b; box-shadow: 0 0 0 9px #0d0e10, 0 0 48px rgba(16, 185, 129, 0.21); }
+      0%, 26%, 100% { border-color: #27624f; box-shadow: 0 0 0 9px #0d0e10, 0 0 42px rgba(16, 185, 129, 0.09); }
+      40%, 53% { border-color: #36bd8b; box-shadow: 0 0 0 9px #0d0e10, 0 0 48px rgba(16, 185, 129, 0.25); }
     }
 
     .outputs {
@@ -472,6 +505,27 @@
       background: #15171a;
       box-shadow: 0 12px 34px rgba(0, 0, 0, 0.2);
       animation: bob 6.4s ease-in-out infinite;
+    }
+
+    .output-card { position: relative; }
+    .output-card:nth-child(1) { --pulse-delay: 0s; }
+    .output-card:nth-child(2) { --pulse-delay: 0.22s; }
+    .output-card:nth-child(3) { --pulse-delay: 0.44s; }
+
+    .output-card::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border: 1px solid transparent;
+      border-radius: inherit;
+      pointer-events: none;
+      animation: outputpulse 4.5s ease-in-out infinite;
+      animation-delay: var(--pulse-delay);
+    }
+
+    @keyframes outputpulse {
+      0%, 48%, 61%, 100% { border-color: transparent; box-shadow: none; }
+      52%, 58% { border-color: #34d399; box-shadow: 0 0 14px rgba(16, 185, 129, 0.25); }
     }
 
     .output-card:nth-child(2) {
@@ -1306,19 +1360,27 @@
 
       <section id="flow" class="flow" aria-label="AI chats flow through ChatVault into useful files and apps">
         <svg class="flow-lines" viewBox="0 0 1000 140" preserveAspectRatio="none" aria-hidden="true">
-          <path class="track" d="M190 70 H810" />
-          <circle class="travel" r="3.5"><animateMotion dur="2.6s" repeatCount="indefinite" path="M190 70 H810" /></circle>
-          <circle class="travel" r="3.5"><animateMotion dur="2.6s" begin="-1.3s" repeatCount="indefinite" path="M190 70 H810" /></circle>
+          <path class="track" d="M190 70 C300 70 385 70 500 70" />
+          <path class="track" d="M500 70 C610 70 690 25 810 25" />
+          <path class="track" d="M500 70 C620 70 690 70 810 70" />
+          <path class="track" d="M500 70 C610 70 690 115 810 115" />
+          <path class="route route-in" d="M190 70 C300 70 385 70 500 70" />
+          <path class="route route-out" d="M500 70 C610 70 690 25 810 25" />
+          <path class="route route-out" d="M500 70 C620 70 690 70 810 70" />
+          <path class="route route-out" d="M500 70 C610 70 690 115 810 115" />
+          <circle class="travel" r="3.5"><animateMotion dur="1.2s" begin="1.2s" repeatCount="indefinite" path="M190 70 C300 70 385 70 500 70" /></circle>
+          <circle class="travel" r="3.5"><animateMotion dur="1.6s" begin="2.2s" repeatCount="indefinite" path="M500 70 C610 70 690 25 810 25" /></circle>
+          <circle class="travel" r="3.5"><animateMotion dur="1.6s" begin="2.2s" repeatCount="indefinite" path="M500 70 C620 70 690 70 810 70" /></circle>
+          <circle class="travel" r="3.5"><animateMotion dur="1.6s" begin="2.2s" repeatCount="indefinite" path="M500 70 C610 70 690 115 810 115" /></circle>
         </svg>
         <div class="flow-col">
-          <p class="column-label">01 / Source AI chats</p>
           <div class="source-window">
             <div class="window-bar"><i class="window-dot"></i><i class="window-dot"></i><i class="window-dot"></i><span class="window-title">Recent conversation</span></div>
             <div class="tags"><span class="tag"><i></i>ChatGPT</span><span class="tag claude"><i></i>Claude</span><span class="tag gemini"><i></i>Gemini</span></div>
             <div class="chat">
-              <div class="bubble">Can you summarize the key ideas?</div>
+              <div class="bubble user">Can you summarize the key ideas?</div>
               <div class="bubble reply">Here are three clear takeaways<span class="typing" aria-label="typing"><b></b><b></b><b></b></span></div>
-              <div class="bubble">Save this with my project notes.</div>
+              <div class="bubble user save-pulse">Save this with my project notes.</div>
             </div>
           </div>
         </div>
@@ -1334,7 +1396,6 @@
           <span class="hub-copy">1 click local</span>
         </div>
         <div class="flow-col">
-          <p class="column-label">02 / Real output</p>
           <div class="outputs">
             <article class="output-card" aria-label="Obsidian note preview">
               <span class="app-icon obsidian-icon">◈</span>

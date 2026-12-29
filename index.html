@@ -415,11 +415,30 @@
 
     .bubble.user { margin-left: auto; border-radius: 8px 8px 2px 8px; }
 
-    .bubble.save-pulse { animation: savepulse 4.5s ease-in-out infinite; }
+    .bubble.save-pulse {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      border-color: #244b3e;
+      background: linear-gradient(110deg, #14251f, #192322);
+      color: #e0eee8;
+      animation: savepulse 4.5s ease-in-out infinite;
+    }
+
+    .save-chip {
+      flex: 0 0 auto;
+      padding: 3px 7px;
+      border: 1px solid #34765c;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.13);
+      color: #9ce8c5;
+      font: 9px var(--mono);
+      white-space: nowrap;
+    }
 
     @keyframes savepulse {
-      0%, 31%, 100% { border-color: #30343a; box-shadow: 0 0 0 rgba(16, 185, 129, 0); }
-      8%, 23% { border-color: #34d399; box-shadow: 0 0 13px rgba(16, 185, 129, 0.32); }
+      0%, 31%, 100% { border-color: #244b3e; box-shadow: 0 0 0 rgba(16, 185, 129, 0); }
+      8%, 23% { border-color: #34d399; box-shadow: 0 0 13px rgba(16, 185, 129, 0.24); }
     }
 
     .typing {
@@ -507,10 +526,7 @@
       animation: bob 6.4s ease-in-out infinite;
     }
 
-    .output-card { position: relative; }
-    .output-card:nth-child(1) { --pulse-delay: 0s; }
-    .output-card:nth-child(2) { --pulse-delay: 0.22s; }
-    .output-card:nth-child(3) { --pulse-delay: 0.44s; }
+    .output-card { position: relative; grid-template-columns: 30px minmax(0, 1fr) 18px; }
 
     .output-card::before {
       content: "";
@@ -520,7 +536,7 @@
       border-radius: inherit;
       pointer-events: none;
       animation: outputpulse 4.5s ease-in-out infinite;
-      animation-delay: var(--pulse-delay);
+      animation-delay: 0s;
     }
 
     @keyframes outputpulse {
@@ -528,12 +544,23 @@
       52%, 58% { border-color: #34d399; box-shadow: 0 0 14px rgba(16, 185, 129, 0.25); }
     }
 
-    .output-card:nth-child(2) {
-      animation-delay: -2s;
+    .output-check {
+      width: 18px;
+      height: 18px;
+      display: grid;
+      place-items: center;
+      border: 1px solid #28684e;
+      border-radius: 50%;
+      background: #10251c;
+      color: #72e0aa;
+      font: 700 12px/1 var(--sans);
+      opacity: 0.48;
+      animation: checkpulse 4.5s ease-in-out infinite;
     }
 
-    .output-card:nth-child(3) {
-      animation-delay: -4s;
+    @keyframes checkpulse {
+      0%, 48%, 61%, 100% { opacity: 0.48; transform: scale(0.94); }
+      52%, 58% { opacity: 1; transform: scale(1); }
     }
 
     @keyframes bob {
@@ -1047,9 +1074,14 @@
         font-size: 9px;
       }
 
+      .save-chip {
+        padding: 2px 6px;
+        font-size: 8px;
+      }
+
       .output-card {
         min-height: 58px;
-        grid-template-columns: 24px minmax(0, 1fr);
+        grid-template-columns: 24px minmax(0, 1fr) 18px;
         gap: 6px;
         padding: 7px;
       }
@@ -1307,10 +1339,10 @@
       }
 
       .output-card {
-        min-height: 0;
-        grid-template-columns: 28px minmax(0, 1fr);
-        gap: 10px;
-        padding: 10px 12px;
+        min-height: 49px;
+        grid-template-columns: 26px minmax(0, 1fr) 18px;
+        gap: 9px;
+        padding: 7px 10px;
         animation: none;
       }
 
@@ -1406,7 +1438,7 @@
             <div class="chat">
               <div class="bubble user">Can you summarize the key ideas?</div>
               <div class="bubble reply">Here are three clear takeaways<span class="typing" aria-label="typing"><b></b><b></b><b></b></span></div>
-              <div class="bubble user save-pulse">Save this with my project notes.</div>
+              <div class="bubble user save-pulse">Save this with my project notes. <span class="save-chip">Save ↗</span></div>
             </div>
           </div>
         </div>
@@ -1425,15 +1457,15 @@
           <div class="outputs">
             <article class="output-card" aria-label="Obsidian note preview">
               <span class="app-icon obsidian-icon">◈</span>
-              <div><div class="out-title">Obsidian <small>PROJECT NOTES</small></div><div class="note-lines"><em># Heading</em><br>[[wikilink]] &nbsp; [ ] Review</div></div>
+              <div><div class="out-title">Obsidian <small>Project notes.md</small></div></div><span class="output-check" aria-label="Saved">✓</span>
             </article>
             <article class="output-card" aria-label="Notion page preview">
               <span class="app-icon notion-icon">N</span>
-              <div><div class="out-title">Notion <small>DATABASE PAGE</small></div><div class="table-lines"><span>Topic</span><span>Status</span><span>AI notes</span><span>Saved</span></div></div>
+              <div><div class="out-title">Notion <small>Project notes page</small></div></div><span class="output-check" aria-label="Saved">✓</span>
             </article>
             <article class="output-card" aria-label="PDF and DOCX document preview">
               <span class="doc-preview" aria-hidden="true"><b></b><i></i><i></i><i></i></span>
-              <div><div class="out-title">PDF / DOCX <small>READY TO SHARE</small></div><div class="note-lines">Clean document, ready to keep</div></div>
+              <div><div class="out-title">PDF / DOCX <small>Project notes export</small></div></div><span class="output-check" aria-label="Saved">✓</span>
             </article>
           </div>
         </div>

@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Export ChatGPT to JSON or CSV: Local Conversation Backup</title>
+  <meta name="description" content="Export saved ChatGPT conversations as a local JSON backup with ChatVault. Review message role and content fields as a CSV-style table without uploading chats to a ChatVault server.">
+  <meta name="theme-color" content="#0f1117">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://chatvault.experilab.top/chatgpt-to-json-csv.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="ChatVault">
+  <meta property="og:url" content="https://chatvault.experilab.top/chatgpt-to-json-csv.html">
+  <meta property="og:title" content="Export ChatGPT to JSON or CSV: Local Conversation Backup">
+  <meta property="og:description" content="Save the open ChatGPT conversation to a local JSON backup with ChatVault. Review message role and content fields in a CSV-style table.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="ChatGPT to JSON or CSV with ChatVault">
+  <meta name="twitter:description" content="Export saved ChatGPT conversations as a JSON backup in your browser with ChatVault. No ChatVault server receives the chat.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%236c7cff'/%3E%3Cpath d='M18 20h28a6 6 0 0 1 6 6v14a6 6 0 0 1-6 6H32l-9 7v-7h-5a6 6 0 0 1-6-6V26a6 6 0 0 1 6-6z' fill='%23ffffff'/%3E%3Ccircle cx='32' cy='33' r='7' fill='%236c7cff'/%3E%3Ccircle cx='32' cy='31' r='3' fill='%23ffffff'/%3E%3Crect x='30.5' y='33' width='3' height='5' rx='1.5' fill='%23ffffff'/%3E%3C/svg%3E">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Export ChatGPT to JSON or CSV: Local Conversation Backup",
+    "description": "Save ChatGPT conversations as a local JSON backup. Review message roles and content in a CSV-style table; ChatVault does not provide a CSV download button.",
+    "url": "https://chatvault.experilab.top/chatgpt-to-json-csv.html",
+    "mainEntityOfPage": "https://chatvault.experilab.top/chatgpt-to-json-csv.html",
+    "author": {
+      "@type": "Organization",
+      "name": "ChatVault"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "ChatVault",
+      "email": "experiwarrior@gmail.com"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+            "@type": "Question",
+            "name": "How do I export a ChatGPT conversation to JSON?",
+            "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Open a conversation at chatgpt.com/c/..., click the ChatVault extension icon, then choose Export All Saved (JSON) after saving the chat to the local vault. The JSON bundle contains conversation metadata and role-tagged messages."
+            }
+      },
+      {
+            "@type": "Question",
+            "name": "Can ChatVault export a conversation as CSV?",
+            "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No dedicated CSV download is currently available in the extension. The popup can export a JSON backup bundle or Markdown; the example here shows how role and content fields can be arranged in CSV format."
+            }
+      },
+      {
+            "@type": "Question",
+            "name": "Does ChatVault send my conversation to a server?",
+            "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. ChatGPT parsing, conversion and local vault storage run in your browser. The optional Notion sync sends data only to the Notion workspace you configure and sync yourself."
+            }
+      },
+      {
+            "@type": "Question",
+            "name": "What is the difference between ChatGPT data export and ChatVault?",
+            "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "ChatGPT account data export is a bulk archive requested through your account. ChatVault works with the conversation currently open and can save it in the extension vault, then export saved conversations as a JSON bundle or Markdown bundle."
+            }
+      }
+]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --surface: #171a23;
+      --surface-2: #1f2330;
+      --border: #2b3040;
+      --text: #eef1f7;
+      --muted: #9aa3b5;
+      --accent: #6c7cff;
+      --accent-hover: #7f8dff;
+      --accent-text: #ffffff;
+      --success: #3ddc97;
+      --warning: #ffb454;
+      --badge-bg: #252a3a;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+
+    a {
+      color: var(--accent);
+    }
+
+    a:hover {
+      color: var(--accent-hover);
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .topbar {
+      border-bottom: 1px solid var(--border);
+      background: rgba(15, 17, 23, 0.92);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 18px;
+    }
+
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: block;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 14px;
+    }
+
+    .nav a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .nav a:hover,
+    .nav a[aria-current="page"] {
+      color: var(--text);
+    }
+
+    .hero {
+      padding: 64px 0 44px;
+      background:
+        radial-gradient(900px 420px at 80% -10%, rgba(108, 124, 255, 0.24), transparent 70%),
+        radial-gradient(700px 320px at 0% 20%, rgba(61, 220, 151, 0.08), transparent 70%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(108, 124, 255, 0.16);
+      border: 1px solid rgba(108, 124, 255, 0.35);
+      color: #b9c1ff;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      margin: 0 0 18px;
+      font-size: 40px;
+      line-height: 1.14;
+      letter-spacing: -0.02em;
+      max-width: 880px;
+    }
+
+    .lead {
+      margin: 0 0 24px;
+      color: var(--muted);
+      font-size: 18px;
+      max-width: 760px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 12px 18px;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      line-height: 1.2;
+    }
+
+    .btn:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: var(--accent-text);
+    }
+
+    .hero-note {
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    section {
+      padding: 52px 0;
+    }
+
+    section + section {
+      border-top: 1px solid var(--border);
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 28px;
+      line-height: 1.22;
+      letter-spacing: -0.01em;
+    }
+
+    h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+    }
+
+    .section-lead {
+      margin: 0 0 28px;
+      color: var(--muted);
+      max-width: 760px;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+    }
+
+    .card p {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .card .pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--badge-bg);
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    .pill.chatgpt {
+      background: rgba(16, 163, 127, 0.18);
+      color: #4fd1a9;
+    }
+
+    .pill.claude {
+      background: rgba(217, 119, 87, 0.2);
+      color: #e59a7e;
+    }
+
+    .pill.gemini {
+      background: rgba(66, 133, 244, 0.2);
+      color: #8fb8ff;
+    }
+
+    .pill.markdown {
+      background: rgba(124, 92, 255, 0.22);
+      color: #c4b3ff;
+    }
+
+    .steps {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 26px;
+    }
+
+    .steps ol {
+      margin: 0;
+      padding-left: 22px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .steps li {
+      margin-bottom: 12px;
+    }
+
+    .steps li:last-child {
+      margin-bottom: 0;
+    }
+
+    .steps li strong {
+      color: var(--text);
+    }
+
+    .code-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+
+    .code-card:last-child {
+      margin-bottom: 0;
+    }
+
+    .code-card p {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .code-card h3 {
+      margin-bottom: 12px;
+    }
+
+    pre {
+      margin: 0;
+      padding: 16px;
+      overflow-x: auto;
+      background: #0b0d13;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: #d7dcf5;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    p code,
+    li code,
+    td code {
+      padding: 1px 6px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: #c4b3ff;
+      font-size: 13px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      min-width: 640px;
+    }
+
+    th,
+    td {
+      text-align: left;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      color: var(--text);
+      font-weight: 700;
+      background: var(--surface-2);
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    td {
+      color: var(--muted);
+    }
+
+    .yes {
+      color: var(--success);
+      font-weight: 600;
+    }
+
+    .partial {
+      color: var(--warning);
+      font-weight: 600;
+    }
+
+    .note {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: rgba(108, 124, 255, 0.1);
+      border: 1px solid rgba(108, 124, 255, 0.3);
+      color: #c9d0ff;
+      font-size: 13px;
+    }
+
+    .trust {
+      background: linear-gradient(135deg, rgba(108, 124, 255, 0.12), rgba(23, 26, 35, 0.6));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+    }
+
+    .trust h2 {
+      margin-bottom: 10px;
+    }
+
+    .trust p {
+      color: var(--muted);
+      margin: 0 0 18px;
+      max-width: 780px;
+    }
+
+    .trust-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 24px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      font-size: 15px;
+    }
+
+    .trust-list li {
+      padding-left: 24px;
+      position: relative;
+      color: var(--text);
+    }
+
+    .trust-list li::before {
+      content: "OK";
+      position: absolute;
+      left: 0;
+      top: 2px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--success);
+      letter-spacing: 0.04em;
+    }
+
+    .cta-box {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 28px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 30px;
+    }
+
+    .cta-box h2 {
+      font-size: 26px;
+    }
+
+    .cta-box p {
+      color: var(--muted);
+      margin: 0 0 18px;
+    }
+
+    .plan-links {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .plan-links .btn {
+      width: 100%;
+    }
+
+    .plan-links small {
+      display: block;
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 12px;
+      text-align: center;
+    }
+
+    .faq {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .faq-item h3 {
+      margin: 0 0 8px;
+      font-size: 16px;
+    }
+
+    .faq-item p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 26px 0 34px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-links a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: var(--text);
+    }
+
+    .disclaimer {
+      margin-top: 14px;
+      font-size: 12px;
+      color: #7b8498;
+    }
+
+    @media (max-width: 860px) {
+      .cta-box {
+        grid-template-columns: 1fr;
+      }
+
+      .card-grid {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        font-size: 32px;
+      }
+
+      .hero {
+        padding: 48px 0 36px;
+      }
+
+      section {
+        padding: 42px 0;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .wrap {
+        padding: 0 18px;
+      }
+
+      .nav a.nav-hide {
+        display: none;
+      }
+
+      .trust {
+        padding: 22px;
+      }
+
+      .trust-list,
+      .faq {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        font-size: 28px;
+      }
+
+      h2 {
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html" aria-label="ChatVault home">
+        <svg class="brand-mark" viewBox="0 0 64 64" role="img" aria-hidden="true">
+          <defs>
+            <linearGradient id="cv-grad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#7f8dff"></stop>
+              <stop offset="1" stop-color="#4f5ef0"></stop>
+            </linearGradient>
+          </defs>
+          <rect width="64" height="64" rx="16" fill="url(#cv-grad)"></rect>
+          <path d="M18 20h28a6 6 0 0 1 6 6v14a6 6 0 0 1-6 6H32l-9 7v-7h-5a6 6 0 0 1-6-6V26a6 6 0 0 1 6-6z" fill="#ffffff"></path>
+          <circle cx="32" cy="33" r="7" fill="#4f5ef0"></circle>
+          <circle cx="32" cy="31" r="3" fill="#ffffff"></circle>
+          <rect x="30.5" y="33" width="3" height="5" rx="1.5" fill="#ffffff"></rect>
+        </svg>
+        ChatVault
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="index.html#features">Features</a>
+        <a href="guide.html">Guide</a>
+        <a href="chatgpt-to-markdown.html">ChatGPT to Markdown</a>
+        <a href="chatgpt-to-json-csv.html" aria-current="page">ChatGPT to JSON / CSV</a>
+        <a href="obsidian.html">Obsidian</a>
+        <a href="notion.html">Notion</a>
+        <a href="index.html#pricing">Pricing</a>
+        <a href="privacy.html" class="nav-hide">Privacy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="top">
+      <div class="wrap">
+        <span class="eyebrow">ChatGPT to JSON / CSV - local conversation export</span>
+        <h1>Export ChatGPT to JSON or CSV with ChatVault</h1>
+        <p class="lead">Keep a portable copy of the ChatGPT conversation currently open. ChatVault reads the visible conversation in your browser, saves it in a local vault, and can export saved chats as a JSON backup. A CSV view is useful for spreadsheet review when you need rows for message role and content.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://chatvault.experilab.top/">Get ChatVault</a>
+          <a class="btn" href="#how-to">See the 3-step guide</a>
+          <a class="btn" href="#example">Preview JSON and CSV</a>
+        </div>
+        <p class="hero-note">Parsing and local backup run in your browser. No ChatVault server receives your chat.</p>
+      </div>
+    </section>
+
+    <section id="comparison">
+      <div class="wrap">
+        <h2>Built-in ChatGPT export vs ChatVault</h2>
+        <p class="section-lead">OpenAI's account data export is designed for an account archive. ChatVault works from a conversation page and stores selected chats locally before bundling them.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Need</th><th>Built-in OpenAI account export</th><th>ChatVault</th></tr></thead>
+            <tbody>
+              <tr><td>Scope</td><td>Account archive requested through account settings</td><td><span class="yes">Conversation currently open</span></td></tr>
+              <tr><td>Format</td><td>Archive files supplied by OpenAI</td><td><span class="yes">JSON backup bundle with role-tagged messages; Markdown bundle</span></td></tr>
+              <tr><td>Workflow</td><td>Request the archive, then download it when available</td><td><span class="yes">Save the page to local vault, then export saved chats</span></td></tr>
+              <tr><td>CSV</td><td>Not presented as a per-conversation CSV export in this workflow</td><td>Use message role and content columns for spreadsheet review; rich Markdown formatting is not retained by CSV</td></tr>
+              <tr><td>Processing</td><td>Archive is prepared by OpenAI</td><td><span class="yes">ChatVault parses in the browser and stores locally</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">ChatVault's current popup offers a JSON backup bundle and Markdown exports. CSV below shows a plain tabular representation of message rows, not a separate built-in extension download button.</p>
+      </div>
+    </section>
+
+    <section id="example">
+      <div class="wrap">
+        <h2>Example JSON and CSV shapes</h2>
+        <p class="section-lead">The JSON example follows the backup bundle structure in ChatVault. The CSV example is a straightforward spreadsheet representation of the same role and content fields. Exported values and conversation identifiers vary by chat.</p>
+        <article class="code-card">
+          <h3>JSON backup excerpt</h3>
+          <pre><code>{
+  "format": "chatvault-backup",
+  "version": 1,
+  "conversation_count": 1,
+  "conversations": [
+    {
+      "id": "chatgpt:1234abcd",
+      "source": "chatgpt",
+      "title": "Example conversation",
+      "url": "https://chatgpt.com/c/1234abcd",
+      "conversationId": "1234abcd",
+      "messageCount": 2,
+      "messages": [
+        { "role": "user", "content": "Summarize this dataset." },
+        { "role": "assistant", "content": "The dataset contains three columns." }
+      ]
+    }
+  ]
+}</code></pre>
+        </article>
+        <article class="code-card">
+          <h3>CSV message rows</h3>
+          <p>CSV cells need quoting when they contain commas, quotes or line breaks. This example shows the useful columns; it is not a claim that the current popup has a dedicated CSV button.</p>
+          <pre><code>role,content
+user,"Summarize this dataset."
+assistant,"The dataset contains three columns."</code></pre>
+        </article>
+      </div>
+    </section>
+
+    <section id="how-to">
+      <div class="wrap">
+        <h2>How to save a ChatGPT conversation</h2>
+        <div class="steps">
+          <ol>
+            <li><strong>Open the conversation.</strong> Go to a ChatGPT conversation page such as <code>chatgpt.com/c/...</code> in Chrome.</li>
+            <li><strong>Save it to ChatVault.</strong> Click the ChatVault toolbar icon and choose <strong>Save to Vault</strong>. The conversation is stored in this browser's local extension storage.</li>
+            <li><strong>Export your saved chats.</strong> Choose <strong>Export All Saved (JSON)</strong> for a portable JSON backup, or <strong>Export All Saved (.md Bundle)</strong> for combined Markdown.</li>
+          </ol>
+          <div class="note">The extension's current popup does not include a dedicated CSV download control. CSV is shown here as a table-friendly representation of message role and content.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="privacy">
+      <div class="wrap">
+        <div class="trust">
+          <h2>Local-first by design</h2>
+          <p>ChatVault parses the conversation on the supported chat page and keeps saved records in <code>chrome.storage.local</code>. JSON and Markdown bundle downloads are generated in the browser.</p>
+          <ul class="trust-list">
+            <li>No ChatVault server or analytics</li>
+            <li>Saved conversations remain in local extension storage</li>
+            <li>Export bundles are downloaded to your computer</li>
+            <li>Optional Notion sync runs only when you configure and click sync</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="wrap">
+        <h2>ChatGPT to JSON and CSV FAQ</h2>
+        <div class="faq">
+          <article class="faq-item"><h3>How do I export a ChatGPT conversation to JSON?</h3><p>Open a conversation at chatgpt.com/c/..., click the ChatVault extension icon, then choose Export All Saved (JSON) after saving the chat to the local vault. The JSON bundle contains conversation metadata and role-tagged messages.</p></article>
+          <article class="faq-item"><h3>Can ChatVault export a conversation as CSV?</h3><p>No dedicated CSV download is currently available in the extension. The popup can export a JSON backup bundle or Markdown; the example here shows how role and content fields can be arranged in CSV format.</p></article>
+          <article class="faq-item"><h3>Does ChatVault send my conversation to a server?</h3><p>No. ChatGPT parsing, conversion and local vault storage run in your browser. The optional Notion sync sends data only to the Notion workspace you configure and sync yourself.</p></article>
+          <article class="faq-item"><h3>What is the difference between ChatGPT data export and ChatVault?</h3><p>ChatGPT account data export is a bulk archive requested through your account. ChatVault works with the conversation currently open and can save it in the extension vault, then export saved conversations as a JSON bundle or Markdown bundle.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="cta">
+      <div class="wrap">
+        <div class="cta-box">
+          <div>
+            <h2>Keep a local backup of your ChatGPT chats</h2>
+            <p>Save the open conversation to your local ChatVault vault, then download your saved conversations as JSON or Markdown. The Free plan includes 10 exports per day and 10 saved conversations.</p>
+            <div class="cta-row">
+              <a class="btn btn-primary" href="https://chatvault.experilab.top/">Back to ChatVault home</a>
+              <a class="btn" href="guide.html">Read the export guide</a>
+              <a class="btn" href="chatgpt-to-markdown.html">Markdown export</a>
+              <a class="btn" href="obsidian.html">Obsidian workflow</a>
+              <a class="btn" href="notion.html">Notion workflow</a>
+            </div>
+          </div>
+          <div class="plan-links" aria-label="Pro plans">
+            <a class="btn btn-primary" href="https://www.creem.io/product/prod_6fp8NOfHZjjB8tBUZhPBda" data-checkout-url="https://www.creem.io/product/prod_6fp8NOfHZjjB8tBUZhPBda" target="_blank" rel="noopener">Get Pro Monthly - $4.99 / month</a>
+            <a class="btn btn-primary" href="https://www.creem.io/product/prod_4eTX45V91BNGP8kNvIgTCt" data-checkout-url="https://www.creem.io/product/prod_4eTX45V91BNGP8kNvIgTCt" target="_blank" rel="noopener">Get Pro Yearly - $39 / year</a>
+            <a class="btn btn-primary" href="https://www.creem.io/product/prod_2hiP8rvHIptctTAW27l4Mf" data-checkout-url="https://www.creem.io/product/prod_2hiP8rvHIptctTAW27l4Mf" target="_blank" rel="noopener">Get Pro Lifetime - $59 one time</a>
+            <small>Payments are handled by Creem as merchant of record.</small>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-inner">
+        <span>ChatVault - Local-first AI chat backup for Chrome</span>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="guide.html">Export Guide</a>
+          <a href="chatgpt-to-markdown.html">ChatGPT to Markdown</a>
+          <a href="chatgpt-to-json-csv.html">ChatGPT to JSON / CSV</a>
+          <a href="obsidian.html">Obsidian Workflow</a>
+          <a href="notion.html">Notion Workflow</a>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="mailto:experiwarrior@gmail.com">experiwarrior@gmail.com</a>
+        </div>
+      </div>
+      <p class="disclaimer">ChatVault is an independent tool and is not affiliated with OpenAI, Anthropic, Google, Obsidian or Notion. ChatGPT, Claude, Gemini, Obsidian and Notion are trademarks of their respective owners.</p>
+    </div>
+  </footer>
+</body>
+</html>

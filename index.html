@@ -204,11 +204,8 @@
     }
 
     .intro {
-      padding: 80px 0;
-      display: grid;
-      grid-template-columns: 1fr 250px;
-      align-items: end;
-      gap: 32px;
+      padding: 76px 0 0;
+      text-align: center;
     }
 
     .kicker {
@@ -220,31 +217,32 @@
     }
 
     .intro h1 {
-      font-size: clamp(48px, 6.2vw, 78px);
-      letter-spacing: -0.075em;
-      line-height: 0.98;
-      margin: 0;
-      max-width: 760px;
+      font-size: clamp(34px, 5.6vw, 68px);
+      letter-spacing: -0.065em;
+      line-height: 1.02;
+      margin: 0 auto;
+      max-width: 1040px;
     }
 
     .intro p {
-      font-size: 16px;
+      font-size: 18px;
       color: var(--muted);
-      margin: 16px 0 0;
+      margin: 18px auto 0;
+      max-width: 640px;
     }
 
     .hero-cta {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-height: 46px;
-      margin-top: 22px;
-      padding: 0 20px;
+      min-height: 48px;
+      margin-top: 26px;
+      padding: 0 24px;
       border: 1px solid var(--accent);
       border-radius: 6px;
       background: var(--accent);
       color: var(--accent-ink);
-      font: 700 13px var(--sans);
+      font: 700 14px var(--sans);
       text-decoration: none;
     }
 
@@ -252,6 +250,190 @@
     .checkout.featured:hover {
       background: #34d399;
       border-color: #34d399;
+    }
+
+    .orbit {
+      position: relative;
+      width: min(100%, 940px);
+      height: 448px;
+      margin: 26px auto 56px;
+    }
+
+    .wires {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .wire {
+      fill: none;
+      stroke: #41464e;
+      stroke-width: 1;
+      stroke-dasharray: 4 7;
+      opacity: 0.8;
+    }
+
+    .pulse {
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-dasharray: 1 32;
+      animation: travel 3.8s linear infinite;
+      opacity: 0.9;
+    }
+
+    .pulse.p2 {
+      animation-delay: -1.2s;
+      animation-duration: 4.4s;
+    }
+
+    .pulse.p3 {
+      animation-delay: -2.3s;
+      animation-duration: 4.1s;
+    }
+
+    @keyframes travel {
+      to { stroke-dashoffset: -132; }
+    }
+
+    .core {
+      position: absolute;
+      z-index: 2;
+      left: 50%;
+      top: 50%;
+      width: 144px;
+      height: 144px;
+      transform: translate(-50%, -50%);
+      display: grid;
+      place-items: center;
+    }
+
+    .ring {
+      position: absolute;
+      inset: 0;
+      border: 1px solid rgba(16, 185, 129, 0.48);
+      border-radius: 50%;
+      animation: breathe 3.4s ease-in-out infinite;
+    }
+
+    .ring::after {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border: 1px solid rgba(16, 185, 129, 0.16);
+      border-radius: 50%;
+    }
+
+    @keyframes breathe {
+      50% { transform: scale(1.075); opacity: 0.62; }
+    }
+
+    .vault {
+      position: relative;
+      width: 80px;
+      height: 80px;
+      display: grid;
+      place-items: center;
+      border: 1px solid #3b4149;
+      border-radius: 18px;
+      background: #171a1e;
+      box-shadow: 0 10px 38px rgba(0, 0, 0, 0.53);
+    }
+
+    .vault svg {
+      width: 48px;
+      height: 48px;
+    }
+
+    .card {
+      position: absolute;
+      z-index: 1;
+      width: 176px;
+      height: 74px;
+      padding: 12px;
+      border: 1px solid #30343b;
+      border-radius: 5px;
+      background: #15171a;
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.2);
+      animation: drift 5.2s ease-in-out infinite;
+    }
+
+    .card::before {
+      content: "";
+      display: block;
+      width: 34px;
+      height: 4px;
+      margin-bottom: 9px;
+      border-radius: 3px;
+      background: #343840;
+      box-shadow: 0 9px 0 #25282e;
+    }
+
+    .card::after {
+      content: "";
+      position: absolute;
+      right: 12px;
+      top: 12px;
+      width: 6px;
+      height: 6px;
+      border: 1px solid #555c65;
+      border-radius: 50%;
+    }
+
+    .card strong {
+      display: block;
+      color: var(--soft);
+      font: 11px var(--mono);
+      font-weight: 400;
+    }
+
+    .card small {
+      display: block;
+      margin-top: 3px;
+      color: #777e88;
+      font: 9px var(--mono);
+    }
+
+    @keyframes drift {
+      50% { translate: 0 -7px; }
+    }
+
+    .c1 { left: 8%; top: 10%; animation-delay: -0.8s; }
+    .c2 { left: 39%; top: 0; animation-delay: -2.1s; }
+    .c3 { right: 7%; top: 12%; animation-delay: -3.2s; }
+    .c4 { right: 7%; bottom: 10%; animation-delay: -1.5s; }
+    .c5 { left: 39%; bottom: 0; animation-delay: -4s; }
+    .c6 { left: 8%; bottom: 11%; animation-delay: -2.7s; }
+
+    .spine {
+      display: none;
+    }
+
+    .demo {
+      margin: 0 0 80px;
+    }
+
+    .demo-frame {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #08090b;
+    }
+
+    .demo-frame .framebar {
+      height: 44px;
+      padding: 0 16px;
+    }
+
+    .demo-frame video {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      background: #000;
     }
 
     .value-strip {
@@ -281,23 +463,6 @@
       margin-top: 4px;
       color: var(--muted);
       font-size: 12px;
-    }
-
-    .cli {
-      border: 1px solid var(--line);
-      background: var(--surface);
-      padding: 14px 15px;
-      font: 12px/1.8 var(--mono);
-      color: var(--soft);
-    }
-
-    .cli .dim {
-      color: var(--muted);
-    }
-
-    .cli strong {
-      font-weight: 500;
-      color: var(--ink);
     }
 
     .frame {
@@ -602,22 +767,114 @@
       line-height: 1.6;
     }
 
+    @media (max-width: 760px) {
+      .orbit {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px 10px;
+        width: 100%;
+        height: auto;
+        margin: 20px auto 44px;
+        padding-top: 122px;
+      }
+
+      .wires {
+        display: none;
+      }
+
+      .spine {
+        display: block;
+        position: absolute;
+        left: 50%;
+        top: 104px;
+        bottom: 2px;
+        width: 0;
+        border-left: 1px dashed #41464e;
+        opacity: 0.8;
+        pointer-events: none;
+      }
+
+      .spine::before,
+      .spine::after {
+        content: "";
+        position: absolute;
+        left: -2px;
+        top: calc(100% - 16px);
+        width: 3px;
+        height: 16px;
+        border-radius: 2px;
+        background: var(--accent);
+        animation: rise 3.6s linear infinite;
+      }
+
+      .spine::after {
+        animation-delay: -1.8s;
+        animation-duration: 4.3s;
+      }
+
+      @keyframes rise {
+        0% { top: calc(100% - 16px); opacity: 0; }
+        12% { opacity: 0.9; }
+        88% { opacity: 0.9; }
+        100% { top: 0; opacity: 0; }
+      }
+
+      .core {
+        left: 50%;
+        top: 0;
+        width: 106px;
+        height: 106px;
+        transform: translateX(-50%);
+      }
+
+      .vault {
+        width: 62px;
+        height: 62px;
+        border-radius: 15px;
+      }
+
+      .vault svg {
+        width: 38px;
+        height: 38px;
+      }
+
+      .card {
+        position: relative;
+        left: auto;
+        right: auto;
+        top: auto;
+        bottom: auto;
+        width: auto;
+        height: auto;
+        min-height: 60px;
+        padding: 10px 12px;
+        animation-name: drift-sm;
+      }
+
+      .card::before {
+        margin-bottom: 8px;
+      }
+
+      @keyframes drift-sm {
+        50% { translate: 0 -4px; }
+      }
+    }
+
     @media (max-width: 700px) {
       .shell {
         padding: 0 17px;
       }
 
       .intro {
-        display: block;
-        padding: 72px 0;
+        padding: 56px 0 0;
       }
 
       .intro h1 {
-        font-size: clamp(38px, 12vw, 54px);
+        font-size: clamp(32px, 9.5vw, 46px);
       }
 
-      .cli {
-        margin-top: 21px;
+      .intro p {
+        font-size: 16px;
       }
 
       .value-strip {
@@ -705,6 +962,16 @@
         gap: 14px;
       }
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -721,17 +988,45 @@
 
     <main>
       <section class="intro" id="top">
-        <div>
-          <div class="kicker">Keep the conversation. Own the file.</div>
-          <h1>A clean export path for your AI work.</h1>
-          <p>Keep AI conversations in clean files you control.</p>
-          <a class="hero-cta" href="#pricing">See plans and pricing</a>
+        <div class="kicker">Keep the conversation. Own the file.</div>
+        <h1>Back up AI chats in one click.</h1>
+        <p>Save ChatGPT, Claude, and Gemini to Obsidian, Notion, or PDF.</p>
+        <a class="hero-cta" href="#pricing">See plans and pricing</a>
+      </section>
+
+      <section id="flow" class="orbit" aria-label="ChatVault export formats">
+        <svg class="wires" viewBox="0 0 940 448" aria-hidden="true" preserveAspectRatio="none">
+          <path class="wire" d="M470 224 L164 68 M470 224 L470 37 M470 224 L780 74 M470 224 L780 378 M470 224 L470 411 M470 224 L164 378"/>
+          <path class="pulse" d="M470 224 L164 68 M470 224 L470 37"/>
+          <path class="pulse p2" d="M470 224 L780 74 M470 224 L780 378"/>
+          <path class="pulse p3" d="M470 224 L470 411 M470 224 L164 378"/>
+        </svg>
+        <div class="spine" aria-hidden="true"></div>
+        <div class="core" aria-label="ChatVault local vault">
+          <div class="ring"></div>
+          <div class="vault">
+            <svg viewBox="0 0 48 48" role="img" aria-label="Geometric vault shield">
+              <path d="M24 4 40 10v12c0 10-6.8 17.4-16 22C14.8 39.4 8 32 8 22V10L24 4Z" fill="none" stroke="#10b981" stroke-width="1.7"/>
+              <path d="M16 17h16v15H16z" fill="none" stroke="#c7cbd2" stroke-width="1.5"/>
+              <circle cx="24" cy="24.5" r="4.2" fill="none" stroke="#eef0f3" stroke-width="1.5"/>
+              <path d="M24 21v7m0-3.5h5" stroke="#10b981" stroke-width="1.6" stroke-linecap="square"/>
+            </svg>
+          </div>
         </div>
-        <div class="cli" aria-label="How ChatVault runs">
-          <span class="dim">$</span> chatvault export current<br>
-          <span class="dim">&gt;</span> source <strong>chatgpt</strong><br>
-          <span class="dim">&gt;</span> output <strong>./export.md</strong><br>
-          <span class="dim">&gt;</span> content stays local
+        <div class="card c1"><strong>Markdown</strong><small>NOTE.MD UTF-8</small></div>
+        <div class="card c2"><strong>Obsidian</strong><small>LOCAL VAULT</small></div>
+        <div class="card c3"><strong>Notion</strong><small>USER-INITIATED SYNC</small></div>
+        <div class="card c4"><strong>PDF</strong><small>PRINT READY</small></div>
+        <div class="card c5"><strong>JSON / CSV</strong><small>STRUCTURED DATA</small></div>
+        <div class="card c6"><strong>DOCX</strong><small>WORD DOCUMENT</small></div>
+      </section>
+
+      <section id="demo" class="demo" aria-label="ChatVault 20 second product demo">
+        <div class="demo-frame">
+          <div class="framebar">
+            <span class="dots">● ● ●</span><span class="file">chatvault_demo_20s.mp4</span><span>00:20</span>
+          </div>
+          <video src="assets/chatvault_demo_20s.mp4" poster="assets/chatvault_demo_poster.png" autoplay loop muted playsinline controls width="1920" height="1080"></video>
         </div>
       </section>
 
